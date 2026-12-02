@@ -3,8 +3,20 @@
 # Jamais de liste de fichiers à la place d'une page.
 Options -Indexes
 
-# Le dossier .git que le déploiement peut poser à côté des pages n'a pas à être lu de l'extérieur.
+# Le dossier .git que le déploiement pose à côté des pages n'a pas à être lu de l'extérieur.
 RedirectMatch 404 ^/\.git
 
-# La redirection vers https viendra ici, une fois le certificat du nom au statut « Actif » :
-# avant, elle enverrait les visiteurs vers une alerte de sécurité.
+# Le serveur ne connaît pas le type des polices : sans ces lignes, il les envoie sans étiquette.
+AddType font/woff2 .woff2
+AddType font/woff .woff
+
+# Les fichiers de _astro portent une empreinte dans leur nom : ils ne changent jamais, le
+# navigateur peut les garder un an (le serveur ne proposait que quinze minutes).
+<IfModule mod_headers.c>
+  <FilesMatch "\.[A-Za-z0-9_-]{8}(_[A-Za-z0-9_-]+)?\.(webp|woff2?|png|jpe?g|css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# La redirection de tous les noms vers https://folieservandoni.com viendra ici, une fois les
+# certificats des huit noms en service : avant, elle mènerait à une alerte de sécurité.
