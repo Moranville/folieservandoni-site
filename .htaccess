@@ -1,0 +1,10 @@
+# Réglages du serveur (Apache, hébergement mutualisé OVH). Astro recopie ce fichier tel quel.
+
+# Jamais de liste de fichiers à la place d'une page.
+Options -Indexes
+
+# Le dossier .git que le déploiement peut poser à côté des pages n'a pas à être lu de l'extérieur.
+RedirectMatch 404 ^/\.git
+
+# La redirection vers https viendra ici, une fois le certificat du nom au statut « Actif » :
+# avant, elle enverrait les visiteurs vers une alerte de sécurité.
