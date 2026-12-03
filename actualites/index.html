@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Folie Servandoni — Actualités</title><link rel="canonical" href="https://folieservandoni.com/actualites/">
+<style>
+body{margin:0;background:#f3ead6}
+a{color:#0e1730}a:hover{color:#6d4b0e}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+strong{font-weight:600}
+.fs-nav{color:#0e1730;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-nav:hover{color:#6d4b0e}
+.fs-nav[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.fs-foot{color:#c9c1ab;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-foot:hover{color:#f2b33d}
+.fs-skip{position:absolute;left:-9999px;top:12px;z-index:30;padding:12px 18px;background:#f2b33d;color:#150f02;text-decoration:none;font-size:16px}
+.fs-skip:hover{color:#150f02}
+.fs-skip:focus{left:12px}
+.fs-head{position:relative}
+.fs-menu{display:none}
+.fs-menu summary{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid currentColor;cursor:pointer;list-style:none;font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+.fs-menu summary::-webkit-details-marker{display:none}
+.fs-menu nav{position:absolute;left:0;right:0;top:100%;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px clamp(20px,5vw,72px) 24px;background:#f3ead6;border-bottom:1px solid rgba(14,23,48,0.16);font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+@media (max-width:999px){.fs-desk{display:none !important}.fs-menu{display:block}.fs-head{flex-wrap:nowrap !important;gap:12px !important}.fs-logo{font-size:clamp(13px,4.2vw,19px) !important;letter-spacing:0.12em !important;white-space:nowrap}}
+.fs-suite{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;text-underline-offset:6px}
+.fs-langue{position:relative}
+.fs-langue summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;color:#0e1730}
+.fs-langue summary::-webkit-details-marker{display:none}
+.fs-langue summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fs-langue[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.fs-langue ul{position:absolute;right:0;top:100%;z-index:25;margin:0;padding:6px 22px;list-style:none;min-width:150px;background:#f3ead6;border:1px solid rgba(14,23,48,0.22);letter-spacing:0.06em;text-transform:none;font-size:17px}
+.fs-langue li>*{display:flex;align-items:center;min-height:44px}
+.fs-langue [aria-current]{color:#5b6076}
+.fs-menu .fs-langue ul{position:static;border:0;padding:0 0 0 18px}
+.ag{margin-top:clamp(28px,4vw,56px)}
+.ag-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ag-note{margin:0 0 clamp(24px,3vw,40px);font-size:14px;color:#6d4b0e}
+.ag h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(30px,2.8vw,40px);line-height:1.1}
+.ag-tete{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:0 clamp(48px,6vw,112px);align-items:start}
+.ag-listes{grid-column:1;grid-row:1;min-width:0}
+.ag-mois-courant{grid-column:2;grid-row:1;position:relative;margin-bottom:clamp(40px,5vw,64px)}
+.ag-fiches{list-style:none;margin:16px 0 clamp(40px,5vw,64px);padding:0;border-bottom:1px solid rgba(14,23,48,0.16)}
+.ag-fiche{padding:clamp(20px,2.4vw,32px) 0;border-top:1px solid rgba(14,23,48,0.16);scroll-margin-top:24px}
+.ag-fiche h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(26px,2.2vw,32px);line-height:1.15}
+.ag-fiche p{margin:12px 0 0;max-width:42em}
+.ag-fiche .ag-quand{margin-top:6px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#6d4b0e}
+.ag-er{text-transform:none}
+.ag-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ag-table caption{padding:0 0 10px;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;line-height:44px;text-align:left}
+.ag-table th{padding:0 0 6px;font-size:14px;font-weight:500;letter-spacing:0.04em;color:#414963;text-align:center}
+.ag-table abbr{text-decoration:none}
+.ag-mois-courant caption{text-align:center}
+.ag-mois-courant td{height:48px;padding:1px 0;text-align:center;font-size:17px;line-height:1}
+.ag-mois-courant td>*{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:50%;color:#0e1730;text-decoration:none}
+.ag-mois-courant .ag-affiche>a{background:#0e1730;color:#f3ead6}
+.ag-mois-courant .ag-affiche>a:hover{background-color:#6d4b0e;color:#f3ead6}
+.ag-mois-courant td>a:focus-visible{outline:3px solid #6d4b0e;outline-offset:2px}
+.ag-mois-courant [aria-current="date"]>*{font-weight:600;box-shadow:0 0 0 2px #f3ead6,0 0 0 3px #0e1730}
+.ag-mois-courant .ag-relache>*,.ag-tirets{border:1px dashed #414963}
+.ag-mois-courant .ag-relache>a{padding:3px;background-clip:content-box}
+@media (max-width:359px){.ag-mois-courant td>*{width:38px;height:38px}}
+.ag-nav button{display:none}
+.ag-js .ag-nav button{position:absolute;top:0;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0 0 4px;box-sizing:border-box;border:1px solid rgba(14,23,48,0.4);background:transparent;color:#0e1730;font:inherit;font-size:26px;line-height:1;cursor:pointer}
+.ag-js .ag-prec{left:0}
+.ag-js .ag-suiv{right:0}
+.ag-js .ag-nav button:hover{color:#6d4b0e;border-color:currentColor}
+.ag-js .ag-nav button[aria-disabled="true"]{opacity:0.35;cursor:default}
+.ag-legende{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px;color:#414963}
+.ag-legende li{display:inline-flex;align-items:center;gap:9px}
+.ag-legende span{display:inline-block;width:16px;height:16px;box-sizing:border-box;border-radius:50%}
+.ag-pastille{background:#0e1730}
+.ag-cercle{border:1px solid #0e1730}
+.ag-saison{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:clamp(40px,4vw,56px) clamp(40px,5vw,72px);margin:24px 0 clamp(56px,6vw,88px)}
+.ag-saison td{height:76px;padding:6px 7px;border:1px solid rgba(14,23,48,0.16);vertical-align:top;font-size:15px;line-height:1.25}
+.ag-saison td:empty{border-style:none}
+@media (min-width:641px){.ag-saison .ag-affiche{background:rgba(109,75,14,0.13)}.ag-saison .ag-relache{background:repeating-linear-gradient(135deg,rgba(14,23,48,0.2) 0 1px,transparent 1px 7px)}.ag-saison .ag-affiche.ag-relache{background:repeating-linear-gradient(135deg,rgba(14,23,48,0.2) 0 1px,transparent 1px 7px),rgba(109,75,14,0.13)}.ag-saison .ag-relache .ag-num,.ag-saison .ag-relache .ag-nom{display:table;padding:0 3px;background:#f3ead6}}
+.ag-saison [aria-current="date"] .ag-num{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ag-num{display:block;font-size:16px}
+.ag-nom{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:4px;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.ag-mois-liste{display:none}
+.ag-passe summary{display:flex;align-items:center;gap:16px;min-height:44px;cursor:pointer;list-style:none}
+.ag-passe summary::-webkit-details-marker{display:none}
+.ag-passe summary::after{content:"";width:10px;height:10px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-4px) rotate(45deg)}
+.ag-passe[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.ag-rendu[data-a-venir] ~ .ag-repli{display:none}
+.ag-repli{max-width:900px}
+.ag-repli p{margin:0}
+.ag-repli + .ag-rendu{margin-top:clamp(40px,5vw,64px)}
+@media (max-width:999px){.ag-tete{display:block}.ag-mois-courant{max-width:400px}}
+@media (max-width:640px){.ag-saison td{height:46px;padding:0;text-align:center;vertical-align:middle}.ag-nom{display:none}.ag-saison .ag-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;box-sizing:border-box;border-radius:50%}.ag-saison .ag-affiche .ag-num{background:#0e1730;color:#f3ead6}.ag-saison .ag-relache .ag-num{border:1px dashed #414963}.ag-saison .ag-affiche.ag-relache .ag-num{padding:3px;background-clip:content-box}.ag-mois-liste{display:block;margin:12px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.45}.ag-mois-liste li{padding:8px 0;border-top:1px solid rgba(14,23,48,0.16)}}
+@media (forced-colors:active){.ag-mois-courant .ag-affiche>a,.ag-saison .ag-affiche .ag-num,.ag-pastille{border:2px solid}.ag-mois-courant .ag-relache>a,.ag-saison .ag-relache .ag-num{border:2px dashed}.ag-mois-courant [aria-current="date"]>*{outline:1px solid;outline-offset:2px}}
+</style>
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}
+</style></head><body>
+<div style="width: 100%; background: #f3ead6; color: #0e1730; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow: hidden">
+<a class="fs-skip" href="#contenu">Aller au contenu</a>
+
+<header class="fs-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 22px clamp(20px, 5vw, 72px); border-bottom: 1px solid rgba(14,23,48,0.16)">
+<a class="fs-logo" href="/" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #0e1730; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">La Folie Servandoni</a>
+<nav class="fs-desk" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+<details class="fs-menu">
+<summary>Menu</summary>
+<nav aria-label="Navigation principale">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+</details>
+</header>
+
+<main id="contenu">
+
+<section style="padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px) clamp(72px, 9vw, 140px)">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(52px, 6.4vw, 100px); line-height: 0.98">Actualités</h1>
+<section id="agenda" class="ag" data-source="/donnees/agenda.json">
+
+<div class="ag-repli">
+<p>Les premières soirées, privées et réservées aux groupes, auront lieu au printemps 2027&nbsp;; leurs dates sont en préparation. Pour en savoir plus, laissez-nous un message&nbsp;: nous vous recontacterons.</p>
+<p style="margin: 6px 0 0"><a class="fs-suite" href="/reservation/">Réservation</a></p>
+</div>
+</section>
+</section>
+
+</main>
+
+<footer style="background: #070b18; color: #efe6cf; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px) 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 72px; font-size: 16px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase">La Folie Servandoni</p>
+<p style="margin: 14px 0 0; color: #c9c1ab">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 220px">
+<a class="fs-foot" href="mailto:info@folieservandoni.com">info@folieservandoni.com</a>
+<a class="fs-foot" href="tel:+32470935509">+32 470 93 55 09</a>
+</div>
+
+<div style="display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 40px; align-content: start">
+<a class="fs-foot" href="/programme/#chapitres">Le programme en entier</a>
+<a class="fs-foot" href="/presse/">Presse et publications</a>
+<a class="fs-foot" href="/actualites/">Actualités</a>
+<a class="fs-foot" href="/chateau-de-sterrebeek/">Château de Sterrebeek</a>
+<a class="fs-foot" href="/mentions-legales/">Mentions légales</a>
+</div>
+</div>
+<p style="margin: 36px 0 0; font-size: 14px; color: #9a9482">© La Folie Servandoni, 2026</p>
+</footer>
+
+</div>
+<script>// Actualités : l'agenda de la Folie. Les dates viennent de /donnees/agenda.json, que le père remplit
+// avec Sveltia CMS (ou Claude, par le connecteur GitHub) ; ce script les classe en « En cours »,
+// « À venir », « Passé » à la date du jour à Bruxelles et dessine le calendrier du mois et celui de
+// la saison. Sans lui, ou sans fichier lisible, la page montre la phrase de repli.
+// Le même fichier sert à agenda_planche.mjs (Node), qui fabrique le rendu d'essai de la planche :
+// une seule source pour le balisage. Les dates AAAA-MM-JJ se comparent comme des chaînes et se
+// calculent en UTC : aucun changement d'heure ne décale un jour.
+(function () {
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  // Années 2000 à 2099 : une faute de frappe (3027) ou un « 9999-12-31 » est ignoré, au lieu de
+  // faire tourner marques() des siècles ou de casser tout le rendu.
+  var ISO = /^20\d{2}-\d{2}-\d{2}$/;
+
+  function echapper(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+  }
+
+  // La date du jour à Bruxelles, AAAA-MM-JJ.
+  function aujourdhui(maintenant) {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(maintenant || new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+
+  function enUTC(x) { var p = x.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+  // Une date AAAA-MM-JJ qui existe : ni 30 février, ni mois 13.
+  function dateValide(x) { return ISO.test(x) && enUTC(x).toISOString().slice(0, 10) === x; }
+  function lendemain(x) { var t = enUTC(x); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); }
+  // « 2026-12 » décalé de n mois.
+  function decaler(mois, n) {
+    var t = mois.slice(0, 4) * 12 + (mois.slice(5, 7) - 1) + n, m = t % 12 + 1;
+    return Math.floor(t / 12) + '-' + (m < 10 ? '0' : '') + m;
+  }
+  function nomMois(mois) {
+    var n = MOIS[mois.slice(5, 7) - 1];
+    return n.charAt(0).toUpperCase() + n.slice(1) + ' ' + mois.slice(0, 4);
+  }
+
+  // « Le 12 décembre 2026 », « Du 15 au 17 janvier 2027 », « Du 28 février au 3 mars 2027 »…
+  function periode(debut, fin) {
+    function q(x) { var j = +x.slice(8, 10); return j === 1 ? '1er' : String(j); }
+    var a = debut.slice(0, 4), m = MOIS[debut.slice(5, 7) - 1], A = fin.slice(0, 4), M = MOIS[fin.slice(5, 7) - 1];
+    if (debut === fin) return 'Le ' + q(debut) + ' ' + m + ' ' + a;
+    if (a !== A) return 'Du ' + q(debut) + ' ' + m + ' ' + a + ' au ' + q(fin) + ' ' + M + ' ' + A;
+    if (m !== M) return 'Du ' + q(debut) + ' ' + m + ' au ' + q(fin) + ' ' + M + ' ' + A;
+    return 'Du ' + q(debut) + ' au ' + q(fin) + ' ' + M + ' ' + A;
+  }
+
+  // Les données reçues, telles que Sveltia les écrit : « fin » absente, null ou vide vaut le jour du
+  // début ; « texte » absent, null ou vide, pas de texte. Une entrée invalide (date impossible, fin
+  // avant le début, titre vide) est ignorée ; un fichier d'une autre forme donne deux listes vides.
+  // D'une relâche on ne garde que ses dates : le titre d'une soirée privée ne peut pas s'afficher.
+  function propre(donnees) {
+    function liste(l, relache) {
+      return (Array.isArray(l) ? l : []).map(function (e) {
+        if (!e || typeof e !== 'object') return null;
+        var fin = e.fin == null || e.fin === '' ? e.debut : e.fin;
+        if (!dateValide(e.debut) || !dateValide(fin) || fin < e.debut) return null;
+        if (relache) return { debut: e.debut, fin: fin, relache: true };
+        var titre = typeof e.titre === 'string' ? e.titre.trim() : '';
+        return titre ? { titre: titre, debut: e.debut, fin: fin, texte: typeof e.texte === 'string' ? e.texte : '' } : null;
+      }).filter(Boolean).sort(function (a, b) { return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; });
+    }
+    var d = donnees && typeof donnees === 'object' ? donnees : {}, prises = {}, evenements = liste(d.evenements, false);
+    // L'ancre de chaque fiche : sa date et son titre, stable tant qu'on ne les change pas ; « -2 »,
+    // « -3 »… pour un doublon (même titre le même jour), dans l'ordre du fichier.
+    evenements.forEach(function (e) {
+      var mot = e.titre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        .slice(0, 40).replace(/^-|-$/g, '');
+      var base = 'ag-' + e.debut + (mot ? '-' + mot : ''), a = base, n = 1;
+      while (prises[a]) a = base + '-' + ++n;
+      prises[a] = true;
+      e.ancre = a;
+    });
+    return { evenements: evenements, relache: liste(d.relache, true) };
+  }
+
+  // En cours : début ≤ aujourd'hui ≤ fin. À venir : par date croissante. Passé : le plus récent d'abord.
+  function classer(donnees, jour) {
+    var c = { enCours: [], aVenir: [], passe: [] };
+    propre(donnees).evenements.forEach(function (e) {
+      (e.fin < jour ? c.passe : e.debut > jour ? c.aVenir : c.enCours).push(e);
+    });
+    c.passe.sort(function (a, b) { return a.fin < b.fin ? 1 : a.fin > b.fin ? -1 : 0; });
+    return c;
+  }
+
+  // Les semaines d'un mois (« 2027-02 »), du lundi au dimanche ; null hors du mois.
+  function semaines(mois) {
+    var premier = enUTC(mois + '-01'), cases = [], s = [], i;
+    var n = new Date(Date.UTC(premier.getUTCFullYear(), premier.getUTCMonth() + 1, 0)).getUTCDate();
+    for (i = (premier.getUTCDay() + 6) % 7; i > 0; i--) cases.push(null);
+    for (i = 1; i <= n; i++) cases.push(mois + '-' + (i < 10 ? '0' : '') + i);
+    while (cases.length % 7) cases.push(null);
+    for (i = 0; i < cases.length; i += 7) s.push(cases.slice(i, i + 7));
+    return s;
+  }
+
+  // Les mois du calendrier de la saison : du mois en cours au dernier mois qui a une date à venir,
+  // douze au plus. Aucun s'il n'y a ni événement ni relâche à venir.
+  function saison(donnees, jour) {
+    var d = propre(donnees), fin = '', mois = [], m;
+    d.evenements.concat(d.relache).forEach(function (e) { if (e.fin >= jour && e.fin > fin) fin = e.fin; });
+    for (m = jour.slice(0, 7); fin && m <= fin.slice(0, 7) && mois.length < 12; m = decaler(m, 1)) mois.push(m);
+    return mois;
+  }
+
+  // Jour -> ce qui s'y passe : { evenements: […], relache: vrai ou faux }.
+  function marques(d) {
+    var j = {};
+    d.evenements.concat(d.relache).forEach(function (e) {
+      for (var x = e.debut; x <= e.fin; x = lendemain(x)) {
+        var m = j[x] || (j[x] = { evenements: [], relache: false });
+        if (e.relache) m.relache = true; else m.evenements.push(e);
+      }
+    });
+    return j;
+  }
+
+  // Une case. Calendrier du mois (court) : le chiffre, un lien vers la fiche d'un événement en cours
+  // ou à venir, le reste dit aux lecteurs d'écran. Calendrier de la saison : le chiffre et les noms.
+  // Un jour de relâche pendant un événement porte les deux classes. Un événement fini ne marque plus
+  // ses jours, dans aucun des deux calendriers (son nom reste dit). Au clavier, seul le premier lien
+  // du mois vers une même fiche s'atteint par Tab (vus) : une saison d'un seul tenant n'en met pas trente.
+  function caseJour(x, m, jour, court, vus) {
+    if (!x) return '<td></td>';
+    var n = String(+x.slice(8, 10)), attr = x === jour ? ' aria-current="date"' : '';
+    if (!m) return '<td' + attr + '>' + (court ? '<span>' + n + '</span>' : '<span class="ag-num">' + n + '</span>') + '</td>';
+    var noms = m.evenements.map(function (e) { return echapper(e.titre); });
+    var ev = m.evenements.filter(function (e) { return e.fin >= jour; });
+    var classe = [ev.length && 'ag-affiche', m.relache && 'ag-relache'].filter(Boolean).join(' ');
+    if (m.relache) noms.push('Relâche');
+    if (classe) attr += ' class="' + classe + '"';
+    if (!court) {
+      return '<td' + attr + '><span class="ag-num">' + n + '</span>' +
+        noms.map(function (t) { return '<span class="ag-nom">' + t + '</span>'; }).join('') + '</td>';
+    }
+    var sr = '<span class="ag-sr"> : ' + noms.join(' ; ') + '</span>';
+    // Plusieurs événements ce jour-là (une soirée pendant une saison) : le lien mène à celui qui a
+    // commencé le plus tard, la soirée.
+    var e = ev.pop();
+    if (!e) return '<td' + attr + '><span>' + n + sr + '</span></td>';
+    var tab = vus[e.ancre] ? ' tabindex="-1"' : '';
+    vus[e.ancre] = true;
+    return '<td' + attr + '><a href="#' + e.ancre + '"' + tab + '>' + n + sr + '</a></td>';
+  }
+
+  function tableMois(mois, jours, jour, court) {
+    var vus = {}, h = '<table class="ag-table"><caption>' + nomMois(mois) + '</caption><thead><tr>' + JOURS.map(function (n) {
+      return '<th scope="col"><abbr title="' + n + '" aria-hidden="true">' + n.slice(0, 3) + '.</abbr><span class="ag-sr">' + n + '</span></th>';
+    }).join('') + '</tr></thead><tbody>';
+    semaines(mois).forEach(function (s) {
+      h += '<tr>' + s.map(function (x) { return caseJour(x, jours[x], jour, court, vus); }).join('') + '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  // Sous chaque mois de la saison, la liste de ses dates (lue sur téléphone, où les noms quittent les cases).
+  function listeMois(mois, d) {
+    var l = d.evenements.concat(d.relache).filter(function (e) { return e.debut <= mois + '-31' && e.fin >= mois + '-01'; })
+      .sort(function (a, b) { return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; });
+    return l.length ? '<ul class="ag-mois-liste">' + l.map(function (e) {
+      return '<li>' + periode(e.debut, e.fin) + ' — ' + (e.relache ? 'Relâche' : echapper(e.titre)) + '</li>';
+    }).join('') + '</ul>' : '';
+  }
+
+  // Les fiches. Leur date s'affiche en capitales : « er » de « 1er » garde ses minuscules (.ag-er).
+  function fiches(l) {
+    return '<ol class="ag-fiches">' + l.map(function (e) {
+      var texte = e.texte.replace(/\r\n?/g, '\n').split(/\n\s*\n/).filter(function (p) { return p.trim(); })
+        .map(function (p) { return '<p>' + echapper(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+      return '<li class="ag-fiche" id="' + e.ancre + '"><h3>' + echapper(e.titre) + '</h3><p class="ag-quand">' +
+        periode(e.debut, e.fin).replace(/\b1er\b/g, '1<span class="ag-er">er</span>') + '</p>' + texte + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  // Le calendrier du mois : bornes de la navigation (les mois qui ont des dates en cours ou à venir,
+  // 24 au plus ; une date finie n'y est plus marquée), boutons (visibles seulement avec le script),
+  // le mois, la légende.
+  function moisCourant(d, jours, jour) {
+    var courant = jour.slice(0, 7), min = courant, max = courant;
+    d.evenements.concat(d.relache).forEach(function (e) {
+      if (e.fin < jour) return;
+      if (e.debut.slice(0, 7) < min) min = e.debut.slice(0, 7);
+      if (e.fin.slice(0, 7) > max) max = e.fin.slice(0, 7);
+    });
+    if (min < decaler(courant, -11)) min = decaler(courant, -11);
+    if (max > decaler(courant, 12)) max = decaler(courant, 12);
+    return '<div class="ag-mois-courant" data-min="' + min + '" data-max="' + max + '">' +
+      '<div class="ag-nav"><button type="button" class="ag-prec" data-pas="-1" aria-label="Mois précédent">‹</button>' +
+      '<button type="button" class="ag-suiv" data-pas="1" aria-label="Mois suivant">›</button></div>' +
+      tableMois(courant, jours, jour, true) + '<p class="ag-sr" aria-live="polite"></p>' +
+      '<ul class="ag-legende"><li><span class="ag-pastille" aria-hidden="true"></span>À l’affiche</li>' +
+      '<li><span class="ag-tirets" aria-hidden="true"></span>Relâche</li>' +
+      '<li><span class="ag-cercle" aria-hidden="true"></span>Aujourd’hui</li></ul></div>';
+  }
+
+  // Le rendu entier, pour .ag-rendu. data-a-venir : il y a au moins un événement en cours ou à venir
+  // (la phrase de repli se cache alors, par CSS).
+  function rendu(donnees, jour) {
+    var d = propre(donnees), c = classer(d, jour), mois = saison(d, jour), jours = marques(d), h = '';
+    if (mois.length) {
+      h += '<div class="ag-tete">' + moisCourant(d, jours, jour) + '<div class="ag-listes">' +
+        (c.enCours.length ? '<h2>En cours</h2>' + fiches(c.enCours) : '') +
+        (c.aVenir.length ? '<h2>À venir</h2>' + fiches(c.aVenir) : '') + '</div></div>' +
+        '<h2 class="ag-titre-saison">Le calendrier</h2><div class="ag-saison">' + mois.map(function (m) {
+          return '<div class="ag-mois">' + tableMois(m, jours, jour, false) + listeMois(m, d) + '</div>';
+        }).join('') + '</div>';
+    }
+    if (c.passe.length) h += '<details class="ag-passe"><summary><h2>Passé</h2></summary>' + fiches(c.passe) + '</details>';
+    return '<div class="ag-rendu"' + (c.enCours.length + c.aVenir.length ? ' data-a-venir' : '') + '>' + h + '</div>';
+  }
+
+  var agenda = { aujourdhui: aujourdhui, periode: periode, propre: propre, classer: classer, semaines: semaines, saison: saison, rendu: rendu, echapper: echapper };
+  if (typeof module !== 'undefined' && module.exports) module.exports = agenda;
+  if (typeof document === 'undefined') return;
+
+  // --- Dans le navigateur ----------------------------------------------------------------------
+  var racine = document.getElementById('agenda');
+  if (!racine) return;
+
+  // Remplace (ou crée) .ag-rendu. Sans rien à venir, le rendu se place après la phrase de repli,
+  // qui reste visible et se lit avant « Passé ». Une erreur avant ce point ne touche à rien.
+  // Dans la maquette, la note [ESSAI …] prend la date du classement (.ag-note-jour).
+  function afficher(donnees) {
+    var jour = aujourdhui(), boite = document.createElement('div'), ancien = racine.querySelector('.ag-rendu');
+    var repli = racine.querySelector('.ag-repli'), note = racine.querySelector('.ag-note-jour'), neuf;
+    boite.innerHTML = rendu(donnees, jour);
+    neuf = boite.firstChild;
+    if (ancien) ancien.parentNode.removeChild(ancien);
+    racine.insertBefore(neuf, repli ? (neuf.hasAttribute('data-a-venir') ? repli : repli.nextSibling) : null);
+    if (note) note.textContent = periode(jour, jour).slice(3);
+    racine.classList.add('ag-js');
+    naviguer(neuf.querySelector('.ag-mois-courant'), propre(donnees), jour);
+  }
+
+  // Mois précédent / suivant, dans les bornes posées par le rendu.
+  function naviguer(bloc, d, jour) {
+    if (!bloc) return;
+    var mois = jour.slice(0, 7), jours = marques(d), annonce = bloc.querySelector('[aria-live]');
+    var boutons = bloc.querySelectorAll('.ag-nav button');
+    function etat() {
+      boutons[0].setAttribute('aria-disabled', String(mois <= bloc.dataset.min));
+      boutons[1].setAttribute('aria-disabled', String(mois >= bloc.dataset.max));
+    }
+    [].forEach.call(boutons, function (b) {
+      b.addEventListener('click', function () {
+        var m = decaler(mois, +b.dataset.pas);
+        if (m < bloc.dataset.min || m > bloc.dataset.max) return;
+        mois = m;
+        bloc.querySelector('table').outerHTML = tableMois(mois, jours, jour, true);
+        annonce.textContent = nomMois(mois);
+        etat();
+      });
+    });
+    etat();
+  }
+
+  try {
+    var essai = document.getElementById('agenda-essai');
+    if (essai) afficher(JSON.parse(essai.textContent));
+    else fetch(racine.dataset.source, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(afficher).catch(function () {}); // échec : la page garde sa phrase de repli
+  } catch (e) {}
+})();
+</script></body></html>

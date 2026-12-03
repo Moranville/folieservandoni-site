@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Écran de saisie des dates de la page Actualités (Sveltia CMS, https://sveltiacms.app/en/docs).
+# « Enregistrer » écrit donnees/agenda.json dans le dépôt public : l'hébergement le met en ligne
+# tout seul, et la page Actualités le lit dans le navigateur. Format : refonte/agenda-consignes-claude.md.
+app_title: La Folie Servandoni
+site_url: https://folieservandoni.com
+display_url: https://folieservandoni.com/actualites/
+# Exigé par Sveltia (sans lui, la connexion est refusée) ; l'agenda n'a pas d'image.
+media_folder: donnees/images
+public_folder: /donnees/images
+
+backend:
+  name: github
+  repo: Moranville/folieservandoni-site
+  branch: main
+  auth_methods: [token] # le bouton GitHub (OAuth) passerait par Netlify, qui ne sert pas ici
+  commit_messages:
+    create: 'Agenda : création du fichier des dates'
+    update: 'Agenda : dates mises à jour'
+    delete: 'Agenda : suppression de {{path}}'
+    uploadMedia: 'Agenda : ajout de {{path}}'
+    deleteMedia: 'Agenda : suppression de {{path}}'
+
+collections:
+  - name: agenda
+    label: Agenda
+    description: Les dates de la page Actualités. Tout ce qui est écrit ici est public. Après « Enregistrer », la page est à jour en une minute environ.
+    icon: calendar_month
+    editor:
+      preview: false
+    files:
+      - name: dates
+        label: Les dates
+        file: donnees/agenda.json
+        fields:
+          - name: evenements
+            label: Événements
+            label_singular: événement
+            widget: list
+            required: false # sinon l'agenda ne pourrait jamais être vide
+            collapsed: true
+            summary: "{{debut | date('DD/MM/YYYY')}} · {{titre}}"
+            hint: Les soirées annoncées sur la page Actualités, avec leur titre et leur texte. **Tout ce qui est écrit ici est public.** Une soirée privée se note dans « Jours de fermeture », sans son nom.
+            fields:
+              - name: titre
+                label: Titre
+                hint: Court, sans point final.
+              - name: debut
+                label: Du
+                widget: datetime
+                type: date
+              - name: fin
+                label: Au
+                widget: datetime
+                type: date
+                required: false
+                hint: Vide pour une soirée d'un seul jour.
+              - name: texte
+                label: Texte
+                widget: text
+                required: false
+                hint: Une ligne vide sépare deux paragraphes.
+          - name: relache
+            label: Jours de fermeture
+            label_singular: jour de fermeture
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{debut | date('DD/MM/YYYY')}}{{fin | date('[ au ]DD/MM/YYYY')}}"
+            hint: >-
+              La page affiche seulement « Relâche » ces jours-là : une soirée privée se note ici, sans son nom.
+              **À reporter à la main dans la fiche Google.** Jusqu'à sept jours, si la fiche est réglée sur
+              « Ouvert avec horaires standards » : Modifier la fiche › Horaires › Horaires d'ouverture exceptionnels,
+              jour par jour, cocher « Fermé », puis Enregistrer (Google les affiche seulement avec ce réglage).
+              Plus de sept jours de suite : le premier jour de fermeture, choisir « Fermé temporairement » ;
+              le jour de la réouverture, revenir au réglage d'avant (« Ouvert avec horaires standards » ou « Ouvert sans horaires standards »).
+            fields:
+              - name: debut
+                label: Du
+                widget: datetime
+                type: date
+              - name: fin
+                label: Au
+                widget: datetime
+                type: date
+                required: false
+                hint: Vide pour un seul jour.
