@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Folie Servandoni — Réservation</title><link rel="canonical" href="https://folieservandoni.com/reservation/">
+<style>
+body{margin:0;background:#f3ead6}
+a{color:#0e1730}a:hover{color:#6d4b0e}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+strong{font-weight:600}
+.fs-nav{color:#0e1730;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-nav:hover{color:#6d4b0e}
+.fs-nav[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.fs-foot{color:#c9c1ab;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-foot:hover{color:#f2b33d}
+.fs-skip{position:absolute;left:-9999px;top:12px;z-index:30;padding:12px 18px;background:#f2b33d;color:#150f02;text-decoration:none;font-size:16px}
+.fs-skip:hover{color:#150f02}
+.fs-skip:focus{left:12px}
+.fs-head{position:relative}
+.fs-menu{display:none}
+.fs-menu summary{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid currentColor;cursor:pointer;list-style:none;font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+.fs-menu summary::-webkit-details-marker{display:none}
+.fs-menu nav{position:absolute;left:0;right:0;top:100%;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px clamp(20px,5vw,72px) 24px;background:#f3ead6;border-bottom:1px solid rgba(14,23,48,0.16);font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+@media (max-width:999px){.fs-desk{display:none !important}.fs-menu{display:block}.fs-head{flex-wrap:nowrap !important;gap:12px !important}.fs-logo{font-size:clamp(13px,4.2vw,19px) !important;letter-spacing:0.12em !important;white-space:nowrap}}
+.fs-field{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 0;background:transparent;border:0;border-bottom:1px solid rgba(14,23,48,0.55);color:#0e1730;font-family:'EB Garamond',Georgia,serif;font-size:19px;border-radius:0}
+select.fs-field{background:#eadfc6}
+.fs-field:focus{outline:2px solid #0e1730;outline-offset:4px}
+.fs-piege{position:absolute;left:-9999px}
+.fs-avis{display:none;grid-column:1 / -1;margin:0;padding:14px 20px;background:#f3ead6;border:1px solid rgba(14,23,48,0.22);scroll-margin-top:110px}
+.fs-avis:target{display:block}
+.fs-langue{position:relative}
+.fs-langue summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;color:#0e1730}
+.fs-langue summary::-webkit-details-marker{display:none}
+.fs-langue summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fs-langue[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.fs-langue ul{position:absolute;right:0;top:100%;z-index:25;margin:0;padding:6px 22px;list-style:none;min-width:150px;background:#f3ead6;border:1px solid rgba(14,23,48,0.22);letter-spacing:0.06em;text-transform:none;font-size:17px}
+.fs-langue li>*{display:flex;align-items:center;min-height:44px}
+.fs-langue [aria-current]{color:#5b6076}
+.fs-menu .fs-langue ul{position:static;border:0;padding:0 0 0 18px}
+</style>
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}
+</style></head><body>
+<div style="width: 100%; background: #f3ead6; color: #0e1730; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow: hidden">
+<a class="fs-skip" href="#contenu">Aller au contenu</a>
+
+<header class="fs-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 22px clamp(20px, 5vw, 72px); border-bottom: 1px solid rgba(14,23,48,0.16)">
+<a class="fs-logo" href="/" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #0e1730; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">La Folie Servandoni</a>
+<nav class="fs-desk" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/" aria-current="page">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+<details class="fs-menu">
+<summary>Menu</summary>
+<nav aria-label="Navigation principale">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/" aria-current="page">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+</details>
+</header>
+
+<main id="contenu">
+
+<section style="padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px) clamp(32px, 4vw, 56px)">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(52px, 6.4vw, 100px); line-height: 0.98">Réservation</h1>
+<p style="margin: 32px 0 0; max-width: 900px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5">Le Tour de la Folie se donne en soirée, avec fermeture à 22&nbsp;h. Durée&nbsp;: environ une heure, sans entracte. Les premières soirées, privées et réservées aux groupes, auront lieu au printemps 2027&nbsp;; leurs dates sont en préparation. Pour en savoir plus, laissez-nous un message&nbsp;: nous vous recontacterons. Groupes et professionnels du voyage&nbsp;: écrivez-nous dès maintenant.</p>
+</section>
+
+<section style="background: #eadfc6; display: flex; flex-wrap: wrap; gap: 48px 96px; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px)">
+<form method="post" action="/envoyer.php" style="flex: 1 1 520px; min-width: 0; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 26px 36px">
+<h2 style="grid-column: 1 / -1; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1">Nous écrire</h2>
+<p class="fs-avis" id="message-envoye" role="status">Votre message est envoyé.</p>
+<p class="fs-avis" id="message-non-envoye" role="alert">Votre message reste à envoyer. Écrivez-nous à <a href="mailto:info@folieservandoni.com">info@folieservandoni.com</a>.</p>
+<div class="fs-piege" aria-hidden="true">
+<input name="sujet" type="text" tabindex="-1" autocomplete="off">
+</div>
+<div>
+<label for="rs-nom" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Nom</label>
+<input class="fs-field" id="rs-nom" name="nom" type="text" autocomplete="name" maxlength="100" required>
+</div>
+<div>
+<label for="rs-courriel" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Courriel</label>
+<input class="fs-field" id="rs-courriel" name="courriel" type="email" autocomplete="email" maxlength="254" required>
+</div>
+<div>
+<label for="rs-organisation" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Organisation (facultatif)</label>
+<input class="fs-field" id="rs-organisation" name="organisation" type="text" autocomplete="organization" maxlength="150">
+</div>
+<div>
+<label for="rs-nombre" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Nombre de personnes</label>
+<input class="fs-field" id="rs-nombre" name="nombre" type="number" min="1" max="9999" inputmode="numeric">
+</div>
+<div>
+<label for="rs-langue" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Langue</label>
+<select class="fs-field" id="rs-langue" name="langue">
+<option value="Français">Français</option>
+<option value="Nederlands">Nederlands</option>
+<option value="English">English</option>
+</select>
+</div>
+<div style="grid-column: 1 / -1">
+<label for="rs-message" style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #414963">Message</label>
+<textarea class="fs-field" id="rs-message" name="message" rows="5" maxlength="5000" style="resize: vertical"></textarea>
+</div>
+<label style="grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; min-height: 44px; cursor: pointer">
+<input name="prevenir" type="checkbox" style="flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: #0e1730">
+<span>Me tenir informé</span>
+</label>
+<p style="grid-column: 1 / -1; margin: -8px 0 0; font-size: 16px; color: #414963">Votre adresse sert à vous répondre&nbsp;; avec la case cochée, elle sert aussi à vous tenir informé. <a href="/mentions-legales/#donnees">Mentions légales</a></p>
+<div style="grid-column: 1 / -1">
+<button type="submit" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 34px); text-decoration: none; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; background: #0e1730; color: #f3ead6; border: 0; border-radius: 0; cursor: pointer; font-family: 'EB Garamond', Georgia, serif">Envoyer</button>
+</div>
+</form>
+<div style="flex: 1 1 320px; min-width: 0; max-width: 460px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1">Adresse</h2>
+<p style="margin: 16px 0 0">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
+<dl style="margin: 24px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 22px">
+<dt style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #6d4b0e; padding-top: 5px">Courriel</dt>
+<dd style="margin: 0"><a href="mailto:info@folieservandoni.com">info@folieservandoni.com</a></dd>
+<dt style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #6d4b0e; padding-top: 5px">Téléphone</dt>
+<dd style="margin: 0"><a href="tel:+32470935509">+32 470 93 55 09</a></dd>
+</dl>
+</div>
+</section>
+
+<section style="padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px)">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1">Les usages de la maison</h2>
+<p style="margin: 24px 0 0; max-width: 900px">Un spectateur ne monte pas sur scène. Le théâtre paysager ne se découvre que depuis les allées balisées.</p>
+<p style="margin: 12px 0 0; max-width: 900px">Les plans d’eau ne sont pas clôturés&nbsp;: rester sur les allées balisées et tenir les enfants par la main.</p>
+<p style="margin: 12px 0 0; max-width: 900px">Les chiens ne sont pas invités sauf chiens d’assistance. Accessible en chaise roulante sur gravier, sauf la serre.</p>
+</section>
+
+</main>
+
+<footer style="background: #070b18; color: #efe6cf; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px) 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 72px; font-size: 16px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase">La Folie Servandoni</p>
+<p style="margin: 14px 0 0; color: #c9c1ab">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 220px">
+<a class="fs-foot" href="mailto:info@folieservandoni.com">info@folieservandoni.com</a>
+<a class="fs-foot" href="tel:+32470935509">+32 470 93 55 09</a>
+</div>
+
+<div style="display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 40px; align-content: start">
+<a class="fs-foot" href="/programme/#chapitres">Le programme en entier</a>
+<a class="fs-foot" href="/presse/">Presse et publications</a>
+
+<a class="fs-foot" href="/chateau-de-sterrebeek/">Château de Sterrebeek</a>
+<a class="fs-foot" href="/mentions-legales/">Mentions légales</a>
+</div>
+</div>
+<p style="margin: 36px 0 0; font-size: 14px; color: #9a9482">© La Folie Servandoni, 2026</p>
+</footer>
+
+</div>
+</body></html>

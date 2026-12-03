@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Folie Servandoni — Parcours</title><link rel="canonical" href="https://folieservandoni.com/parcours/">
+<style>
+body{margin:0;background:#070b18}
+a{color:#f2b33d}a:hover{color:#ffd68a}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+strong{font-weight:600}
+.fs-nav{color:#efe6cf;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-nav:hover{color:#f2b33d}
+.fs-nav[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.fs-foot{color:#c9c1ab;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-foot:hover{color:#f2b33d}
+.fs-skip{position:absolute;left:-9999px;top:12px;z-index:30;padding:12px 18px;background:#f2b33d;color:#150f02;text-decoration:none;font-size:16px}
+.fs-skip:hover{color:#150f02}
+.fs-skip:focus{left:12px}
+.fs-head{position:relative}
+.fs-menu{display:none}
+.fs-menu summary{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid currentColor;cursor:pointer;list-style:none;font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+.fs-menu summary::-webkit-details-marker{display:none}
+.fs-menu nav{position:absolute;left:0;right:0;top:100%;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px clamp(20px,5vw,72px) 24px;background:#070b18;border-bottom:1px solid rgba(239,230,207,0.14);font-size:15px;letter-spacing:0.12em;text-transform:uppercase}
+@media (max-width:999px){.fs-desk{display:none !important}.fs-menu{display:block}.fs-head{flex-wrap:nowrap !important;gap:12px !important}.fs-logo{font-size:clamp(13px,4.2vw,19px) !important;letter-spacing:0.12em !important;white-space:nowrap}}
+.fs-zoom summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px}
+.fs-spot{fill:rgba(242,179,61,0);stroke:rgba(14,23,48,0);stroke-width:10px;cursor:pointer;transition:fill .15s,stroke .15s}
+a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1730}
+.fs-mot{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:60px;fill:#141414;stroke:#141414;stroke-width:1.6px;text-anchor:middle;dominant-baseline:middle}
+.fs-rue{font-family:'Cormorant Garamond',Georgia,serif;fill:#141414;text-anchor:middle;dominant-baseline:middle;font-style:italic;font-weight:500;font-size:48px}
+.fs-park{font-family:'Cormorant Garamond',Georgia,serif;fill:#141414;text-anchor:middle;dominant-baseline:middle;font-weight:600;font-size:52px;letter-spacing:0.06em}
+.fs-fl{fill:#141414}
+.fs-d{position:relative;display:flex;gap:16px;align-items:flex-start;padding:12px 10px;border-top:1px solid rgba(239,230,207,0.14);transition:background .15s;scroll-margin-top:16px}
+.fs-d:hover{background:rgba(239,230,207,0.06)}
+.fs-d:target{background:rgba(242,179,61,0.3)}
+.fs-parcours:has(#t-1:hover) .fs-s1,.fs-parcours:has(#t-1:target) .fs-s1,.fs-parcours:has(#t-2:hover) .fs-s2,.fs-parcours:has(#t-2:target) .fs-s2,.fs-parcours:has(#t-3:hover) .fs-s3,.fs-parcours:has(#t-3:target) .fs-s3,.fs-parcours:has(#t-4:hover) .fs-s4,.fs-parcours:has(#t-4:target) .fs-s4,.fs-parcours:has(#t-5:hover) .fs-s5,.fs-parcours:has(#t-5:target) .fs-s5,.fs-parcours:has(#t-6:hover) .fs-s6,.fs-parcours:has(#t-6:target) .fs-s6,.fs-parcours:has(#t-7:hover) .fs-s7,.fs-parcours:has(#t-7:target) .fs-s7,.fs-parcours:has(#t-8:hover) .fs-s8,.fs-parcours:has(#t-8:target) .fs-s8,.fs-parcours:has(#t-9:hover) .fs-s9,.fs-parcours:has(#t-9:target) .fs-s9,.fs-parcours:has(#t-10:hover) .fs-s10,.fs-parcours:has(#t-10:target) .fs-s10,.fs-parcours:has(#t-11:hover) .fs-s11,.fs-parcours:has(#t-11:target) .fs-s11,.fs-parcours:has(#t-12:hover) .fs-s12,.fs-parcours:has(#t-12:target) .fs-s12{fill:rgba(242,179,61,0.42);stroke:#0e1730}
+.fs-parcours{--marge:clamp(20px,5vw,72px);--x:0.5;--y:0.5;--z:1}
+.fs-parcours:has(.fs-d:target){--z:2.6}
+.fs-parcours:has(#t-1:target){--x:0.344;--y:0.436}
+.fs-parcours:has(#t-2:target){--x:0.446;--y:0.159}
+.fs-parcours:has(#t-3:target){--x:0.669;--y:0.359}
+.fs-parcours:has(#t-4:target){--x:0.909;--y:0.628}
+.fs-parcours:has(#t-5:target){--x:0.674;--y:0.858}
+.fs-parcours:has(#t-6:target){--x:0.332;--y:0.931}
+.fs-parcours:has(#t-7:target){--x:0.505;--y:0.798}
+.fs-parcours:has(#t-8:target){--x:0.547;--y:0.744}
+.fs-parcours:has(#t-9:target){--x:0.509;--y:0.609}
+.fs-parcours:has(#t-10:target){--x:0.537;--y:0.609}
+.fs-parcours:has(#t-11:target){--x:0.512;--y:0.482}
+.fs-parcours:has(#t-12:target){--x:0.394;--y:0.601}
+.fs-colonne{flex:3 1 560px;min-width:0}
+.fs-voir{display:block}
+.fs-voir::after{content:"";position:absolute;inset:0}
+.fs-suite{display:none;flex-wrap:wrap;gap:0 14px;margin:4px 0 0;font-size:13px;letter-spacing:0.04em;text-transform:uppercase}
+.fs-suite a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px}
+.fs-barre{display:none;margin:0;padding:0 var(--marge);align-items:center;font-size:14px;letter-spacing:0.14em;text-transform:uppercase}
+.fs-debut{display:inline-flex;align-items:center;min-height:48px}
+.fs-tout{display:none;align-items:center;min-height:48px}
+.fs-parcours:has(.fs-d:target) .fs-tout{display:inline-flex}
+.fs-parcours:has(.fs-d:target) .fs-debut{display:none}
+@media (min-width:1107px){.fs-plan{position:sticky;top:24px}.fs-plan-cadre{max-width:calc((100vh - 110px) * 1.1268)}}
+@media (max-width:1106px){.fs-parcours{--h:min(44vh,340px,calc(100vw / 1.1268))}.fs-colonne{position:sticky;top:0;z-index:5;flex:0 0 calc(100% + 2 * var(--marge));margin-inline:calc(-1 * var(--marge));background:#070b18;border-bottom:1px solid rgba(239,230,207,0.2)}.fs-plan-fenetre{height:var(--h);overflow:hidden}.fs-plan-cadre{--cx:clamp(0.2,var(--x),0.8);--cy:clamp(0.2,var(--y),0.8);width:min(100%,calc(var(--h) * 1.1268));margin:0 auto;transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc((0.5 - var(--cx)) * 100%),calc((0.5 - var(--cy)) * 100%)) scale(var(--z));transition:transform .6s ease}.fs-zoom{display:none}.fs-suite{display:flex}.fs-barre{display:flex}.fs-d{scroll-margin-top:calc(var(--h) + 60px)}}
+@media (prefers-reduced-motion:reduce){.fs-plan-cadre{transition:none}}
+@media (min-width:1107px){.fs-suite{display:flex}.fs-suite a{min-height:0}.fs-suite a:not(.fs-notice){display:none}}
+.fs-langue{position:relative}
+.fs-langue summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;color:#efe6cf}
+.fs-langue summary::-webkit-details-marker{display:none}
+.fs-langue summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fs-langue[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.fs-langue ul{position:absolute;right:0;top:100%;z-index:25;margin:0;padding:6px 22px;list-style:none;min-width:150px;background:#070b18;border:1px solid rgba(239,230,207,0.22);letter-spacing:0.06em;text-transform:none;font-size:17px}
+.fs-langue li>*{display:flex;align-items:center;min-height:44px}
+.fs-langue [aria-current]{color:#9a9482}
+.fs-menu .fs-langue ul{position:static;border:0;padding:0 0 0 18px}
+</style>
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}
+</style></head><body>
+<div style="width: 100%; background: #070b18; color: #efe6cf; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow-x: clip">
+<a class="fs-skip" href="#contenu">Aller au contenu</a>
+
+<header class="fs-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 22px clamp(20px, 5vw, 72px)">
+<a class="fs-logo" href="/" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #efe6cf; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">La Folie Servandoni</a>
+<nav class="fs-desk" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/" aria-current="page">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+<details class="fs-menu">
+<summary>Menu</summary>
+<nav aria-label="Navigation principale">
+<a class="fs-nav" href="/">Accueil</a>
+<a class="fs-nav" href="/reservation/">Réservation</a>
+<a class="fs-nav" href="/programme/">Programme</a>
+<a class="fs-nav" href="/parcours/" aria-current="page">Parcours</a>
+<a class="fs-nav" href="/tableaux/">Tableaux</a>
+
+</nav>
+</details>
+</header>
+
+<main id="contenu" class="fs-parcours" style="padding: clamp(32px, 5vw, 72px) clamp(20px, 5vw, 72px) clamp(48px, 6vw, 88px)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(52px, 6.4vw, 100px); line-height: 0.98">Parcours</h1>
+<div style="flex: 1 1 380px; min-width: 0; max-width: 600px">
+<p style="margin: 0; font-size: 20px; line-height: 1.5">Parcours de 1&nbsp;300&nbsp;m sur 7&nbsp;ha de parc entièrement clos de murs. Durée&nbsp;: environ une heure, sans entracte. En soirée, fermeture à 22&nbsp;h.</p>
+<p style="margin: 12px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #c9c1ab">Les allées balisées sont la salle. Le jardin est la scène. Les acteurs sont immobiles et éclairés. Le parcours du spectateur révèle pas à pas la mise en scène.</p>
+</div>
+</header>
+
+
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: clamp(28px, 4vw, 56px)">
+
+<div class="fs-colonne">
+<figure id="plan" class="fs-plan" style="min-width: 0; margin: 0">
+<span id="vue"></span>
+<div class="fs-plan-fenetre">
+<div class="fs-plan-cadre" style="position: relative; background: #f3ead6">
+<img src="/_astro/plan-parcours.D2FIIvEQ_ZMIrj6.webp" width="2592" height="2300" alt="Plan illustré du domaine : à gauche le parking et l’accueil, à droite le jardin clos de murs, le parcours tracé en orange et les douze tableaux numérotés de I à XII." style="display: block; width: 100%; height: auto; mix-blend-mode: multiply">
+<svg viewBox="0 0 2592 2300" role="group" aria-label="Les douze tableaux sur le plan" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
+<text class="fs-mot" x="801" y="157" transform="rotate(-49.5 801 157)">Entrée</text>
+<text class="fs-mot" x="597" y="1340">Accueil</text>
+<text class="fs-park" x="296" y="1084" translate="no">PARKING</text>
+<text class="fs-rue" x="1096" y="120" transform="rotate(22.4 1096 120)" translate="no">Zeenstraat (79)</text>
+<text class="fs-rue" x="2318" y="1182" transform="rotate(20.6 2318 1182)" translate="no">Zeenstraat</text>
+<text class="fs-rue" x="2470" y="1396" transform="rotate(90 2470 1396)" translate="no">Zavelstraat</text>
+<text class="fs-rue" x="2464" y="1672" transform="rotate(60.5 2464 1672)" translate="no">Dorp</text>
+<text class="fs-rue" x="1520" y="2256" translate="no">Kleine Geeststraat</text>
+<text class="fs-rue" x="2342" y="2256" translate="no">Sint-Pancratiuskerk</text>
+<text class="fs-rue" x="78" y="1140" transform="rotate(81.7 78 1140)" translate="no">Normandylaan</text>
+<polygon class="fs-fl" points="1005,950 1005,888 1014,888 1000,860 986,888 996,888 996,950"></polygon>
+<polygon class="fs-fl" points="1234,470 1246,533 1237,534 1256,559 1264,529 1255,531 1243,468"></polygon>
+<polygon class="fs-fl" points="1823,894 1863,958 1855,963 1882,980 1879,948 1871,954 1830,889"></polygon>
+<polygon class="fs-fl" points="2308,1688 2290,1769 2281,1767 2289,1797 2308,1773 2299,1771 2316,1690"></polygon>
+<polygon class="fs-fl" points="1471,2086 1401,2047 1406,2038 1375,2037 1392,2063 1397,2055 1466,2094"></polygon>
+<polygon class="fs-fl" points="1086,1799 1136,1818 1133,1827 1164,1823 1142,1800 1139,1809 1089,1791"></polygon>
+<polygon class="fs-fl" points="1349,1294 1341,1246 1351,1245 1333,1219 1323,1249 1333,1247 1340,1296"></polygon>
+<polygon class="fs-fl" points="1092,1052 1092,1108 1082,1108 1096,1136 1110,1108 1101,1108 1101,1052"></polygon>
+<polygon class="fs-fl" points="1752,2132 1752,2095 1762,2095 1748,2067 1734,2095 1743,2095 1743,2132"></polygon>
+<a href="#t-1" aria-label="Tableau I, Le temple de la Sagesse"><circle class="fs-spot fs-s1" cx="891" cy="1003" r="38"></circle></a>
+<a href="#t-2" aria-label="Tableau II, L’étang miroir"><circle class="fs-spot fs-s2" cx="1156" cy="366" r="38"></circle></a>
+<a href="#t-3" aria-label="Tableau III, La façade avant de la Folie"><circle class="fs-spot fs-s3" cx="1733" cy="826" r="38"></circle></a>
+<a href="#t-4" aria-label="Tableau IV, L’entrée d’honneur"><circle class="fs-spot fs-s4" cx="2356" cy="1445" r="38"></circle></a>
+<a href="#t-5" aria-label="Tableau V, La façade arrière de la Folie"><circle class="fs-spot fs-s5" cx="1748" cy="1974" r="38"></circle></a>
+<a href="#t-6" aria-label="Tableau VI, Le pavillon d’Amour"><circle class="fs-spot fs-s6" cx="860" cy="2142" r="38"></circle></a>
+<a href="#t-7" aria-label="Tableau VII, La roseraie"><circle class="fs-spot fs-s7" cx="1308" cy="1835" r="38"></circle></a>
+<a href="#t-8" aria-label="Tableau VIII, Les Quatre Saisons"><circle class="fs-spot fs-s8" cx="1419" cy="1712" r="38"></circle></a>
+<a href="#t-9" aria-label="Tableau IX, La gloriette de l’Impératrice"><circle class="fs-spot fs-s9" cx="1319" cy="1400" r="38"></circle></a>
+<a href="#t-10" aria-label="Tableau X, Le couple de platanes"><circle class="fs-spot fs-s10" cx="1393" cy="1400" r="38"></circle></a>
+<a href="#t-11" aria-label="Tableau XI, L’orangerie Louis XVI"><circle class="fs-spot fs-s11" cx="1326" cy="1108" r="38"></circle></a>
+<a href="#t-12" aria-label="Tableau XII, La serre ornementale"><circle class="fs-spot fs-s12" cx="1021" cy="1382" r="38"></circle></a>
+</svg>
+</div>
+</div>
+<p class="fs-barre"><a class="fs-debut" href="#t-1">Suivre le parcours</a><a class="fs-tout" href="#vue">Tout le plan</a></p>
+<details class="fs-zoom" style="margin-top: 10px">
+<summary>Agrandir le plan</summary>
+<div tabindex="0" role="group" aria-label="Le plan, agrandi" style="margin-top: 14px; overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(239,230,207,0.14)">
+<div style="position: relative; width: min(2000px, 360vw); background: #f3ead6">
+<img src="/_astro/plan-parcours.D2FIIvEQ_ZMIrj6.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 100%; height: auto; mix-blend-mode: multiply">
+<svg viewBox="0 0 2592 2300" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
+<text class="fs-mot" x="801" y="157" transform="rotate(-49.5 801 157)">Entrée</text>
+<text class="fs-mot" x="597" y="1340">Accueil</text>
+<text class="fs-park" x="296" y="1084" translate="no">PARKING</text>
+<text class="fs-rue" x="1096" y="120" transform="rotate(22.4 1096 120)" translate="no">Zeenstraat (79)</text>
+<text class="fs-rue" x="2318" y="1182" transform="rotate(20.6 2318 1182)" translate="no">Zeenstraat</text>
+<text class="fs-rue" x="2470" y="1396" transform="rotate(90 2470 1396)" translate="no">Zavelstraat</text>
+<text class="fs-rue" x="2464" y="1672" transform="rotate(60.5 2464 1672)" translate="no">Dorp</text>
+<text class="fs-rue" x="1520" y="2256" translate="no">Kleine Geeststraat</text>
+<text class="fs-rue" x="2342" y="2256" translate="no">Sint-Pancratiuskerk</text>
+<text class="fs-rue" x="78" y="1140" transform="rotate(81.7 78 1140)" translate="no">Normandylaan</text>
+<polygon class="fs-fl" points="1005,950 1005,888 1014,888 1000,860 986,888 996,888 996,950"></polygon>
+<polygon class="fs-fl" points="1234,470 1246,533 1237,534 1256,559 1264,529 1255,531 1243,468"></polygon>
+<polygon class="fs-fl" points="1823,894 1863,958 1855,963 1882,980 1879,948 1871,954 1830,889"></polygon>
+<polygon class="fs-fl" points="2308,1688 2290,1769 2281,1767 2289,1797 2308,1773 2299,1771 2316,1690"></polygon>
+<polygon class="fs-fl" points="1471,2086 1401,2047 1406,2038 1375,2037 1392,2063 1397,2055 1466,2094"></polygon>
+<polygon class="fs-fl" points="1086,1799 1136,1818 1133,1827 1164,1823 1142,1800 1139,1809 1089,1791"></polygon>
+<polygon class="fs-fl" points="1349,1294 1341,1246 1351,1245 1333,1219 1323,1249 1333,1247 1340,1296"></polygon>
+<polygon class="fs-fl" points="1092,1052 1092,1108 1082,1108 1096,1136 1110,1108 1101,1108 1101,1052"></polygon>
+<polygon class="fs-fl" points="1752,2132 1752,2095 1762,2095 1748,2067 1734,2095 1743,2095 1743,2132"></polygon>
+</svg>
+</div>
+</div>
+</details>
+</figure>
+</div>
+
+<div style="flex: 2 1 380px; min-width: 0">
+<section aria-labelledby="distribution">
+<h2 id="distribution" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1">Distribution</h2>
+<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 22px; color: #c9c1ab">Par ordre d’entrée en scène</p>
+<ol style="list-style: none; margin: 18px 0 0; padding: 0; border-bottom: 1px solid rgba(239,230,207,0.14)">
+<li id="t-1" class="fs-d">
+<a class="fs-voir" href="#t-1" aria-label="Montrer sur le plan : tableau I, Le temple de la Sagesse" style="flex: 0 0 56px"><img src="/_astro/tableau-01.CcitZ72d_1ANTaa.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>I. Le temple de la Sagesse</strong> <em>— La folie d’être sage</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Un temple à sept colonnes dédié à Minerve, déesse de la sagesse. Le siècle des Lumières espérait voir la raison gouverner le monde.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-1">Lire la notice</a><a href="#t-2">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-2" class="fs-d">
+<a class="fs-voir" href="#t-2" aria-label="Montrer sur le plan : tableau II, L’étang miroir" style="flex: 0 0 56px"><img src="/_astro/tableau-02.C81CHABe_Z19dxlS.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>II. L’étang miroir</strong> <em>— Le miroir de la folie</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Dédoubler sa propriété dans un étang&nbsp;: un rêve de banquier.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-2">Lire la notice</a><a href="#t-3">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-3" class="fs-d">
+<a class="fs-voir" href="#t-3" aria-label="Montrer sur le plan : tableau III, La façade avant de la Folie" style="flex: 0 0 56px"><img src="/_astro/tableau-03.B1W9qK7l_1VD5ex.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>III. La façade avant de la Folie</strong> <em>— La folie vue de face</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Le trompe-l’œil&nbsp;: le plan d’eau que l’on croit rectangulaire est un trapèze, et la Folie paraît plus grande.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-3">Lire la notice</a><a href="#t-4">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-4" class="fs-d">
+<a class="fs-voir" href="#t-4" aria-label="Montrer sur le plan : tableau IV, L’entrée d’honneur" style="flex: 0 0 56px"><img src="/_astro/tableau-04.AUsd5yZ1_1185GF.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>IV. L’entrée d’honneur</strong> <em>— La folie des grandeurs</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Un joli petit château rêvait d’une grande double entrée…</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-4">Lire la notice</a><a href="#t-5">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-5" class="fs-d">
+<a class="fs-voir" href="#t-5" aria-label="Montrer sur le plan : tableau V, La façade arrière de la Folie" style="flex: 0 0 56px"><img src="/_astro/tableau-05.BZtwA_pD_Z2rQngC.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>V. La façade arrière de la Folie</strong> <em>— L’envers de la folie</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Le même trapèze vu de l’autre bout&nbsp;: la Folie paraît plus proche et moins grande.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-5">Lire la notice</a><a href="#t-6">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-6" class="fs-d">
+<a class="fs-voir" href="#t-6" aria-label="Montrer sur le plan : tableau VI, Le pavillon d’Amour" style="flex: 0 0 56px"><img src="/_astro/tableau-06.4N-WUw9U_ZnJ1pY.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>VI. Le pavillon d’Amour</strong> <em>— La folie d’aimer</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Une tour cachée dans un jardin anglais&nbsp;: le siècle galant, le siècle de toutes les folies…</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-6">Lire la notice</a><a href="#t-7">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-7" class="fs-d">
+<a class="fs-voir" href="#t-7" aria-label="Montrer sur le plan : tableau VII, La roseraie" style="flex: 0 0 56px"><img src="/_astro/tableau-07.Bvd7IjMs_ZBHYWj.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>VII. La roseraie</strong> <em>— La folie des roses</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Des roses venues de Chine qui fleurissent et refleurissent&nbsp;: les paysagistes en sont devenus fous.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-7">Lire la notice</a><a href="#t-8">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-8" class="fs-d">
+<a class="fs-voir" href="#t-8" aria-label="Montrer sur le plan : tableau VIII, Les Quatre Saisons" style="flex: 0 0 56px"><img src="/_astro/tableau-08.CTdNtkum_Z2u02U6.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>VIII. Les Quatre Saisons</strong> <em>— Le temps des folies</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Quatre statues qui ont échappé à la folie des démolisseurs et poursuivent la ronde des saisons.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-8">Lire la notice</a><a href="#t-9">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-9" class="fs-d">
+<a class="fs-voir" href="#t-9" aria-label="Montrer sur le plan : tableau IX, La gloriette de l’Impératrice" style="flex: 0 0 56px"><img src="/_astro/tableau-09.Dr5pT51j_U6KeS.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>IX. La gloriette de l’Impératrice</strong> <em>— La folie du pouvoir</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Une gloriette à la gloire d’un monde bientôt révolu.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-9">Lire la notice</a><a href="#t-10">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-10" class="fs-d">
+<a class="fs-voir" href="#t-10" aria-label="Montrer sur le plan : tableau X, Le couple de platanes" style="flex: 0 0 56px"><img src="/_astro/tableau-10.CoEqydZb_ZHQcH.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>X. Le couple de platanes</strong> <em>— La folie des géants</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Quand la nature, que l’on voulait ordonnée et alignée, devient exubérante…</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-10">Lire la notice</a><a href="#t-11">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-11" class="fs-d">
+<a class="fs-voir" href="#t-11" aria-label="Montrer sur le plan : tableau XI, L’orangerie Louis XVI" style="flex: 0 0 56px"><img src="/_astro/tableau-11.CvTiTsY__6a3K4.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>XI. L’orangerie Louis&nbsp;XVI</strong> <em>— La folie exotique</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Mettre des plantes exotiques au jardin, puis les rentrer l’hiver dans l’orangerie, est-ce bien raisonnable&nbsp;?</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-11">Lire la notice</a><a href="#t-12">Tableau suivant</a></p>
+</div>
+</li>
+<li id="t-12" class="fs-d">
+<a class="fs-voir" href="#t-12" aria-label="Montrer sur le plan : tableau XII, La serre ornementale" style="flex: 0 0 56px"><img src="/_astro/tableau-12.Cusa9F3N_20jEQe.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
+<div style="min-width: 0">
+<p style="margin: 0; line-height: 1.35"><strong>XII. La serre ornementale</strong> <em>— La folie tropicale</em></p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Utiliser l’effet de serre pour faire pousser les tropiques, une extravagance sous verre.</p>
+<p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-12">Lire la notice</a><a href="#vue">Tout le plan</a></p>
+</div>
+</li>
+</ol>
+</section>
+<section class="fs-usages" style="margin-top: clamp(36px, 4vw, 56px)">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1">Les usages de la maison</h2>
+<p style="margin: 18px 0 0">Un spectateur ne monte pas sur scène. Le théâtre paysager ne se découvre que depuis les allées balisées.</p>
+<p style="margin: 10px 0 0">Les plans d’eau ne sont pas clôturés&nbsp;: rester sur les allées balisées et tenir les enfants par la main.</p>
+<p style="margin: 10px 0 0">Les chiens ne sont pas invités sauf chiens d’assistance. Accessible en chaise roulante sur gravier, sauf la serre.</p>
+</section>
+</div>
+
+</div>
+
+</main>
+
+<footer style="border-top: 1px solid rgba(239,230,207,0.14); background: #070b18; color: #efe6cf; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px) 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 72px; font-size: 16px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase">La Folie Servandoni</p>
+<p style="margin: 14px 0 0; color: #c9c1ab">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 220px">
+<a class="fs-foot" href="mailto:info@folieservandoni.com">info@folieservandoni.com</a>
+<a class="fs-foot" href="tel:+32470935509">+32 470 93 55 09</a>
+</div>
+
+<div style="display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 40px; align-content: start">
+<a class="fs-foot" href="/programme/#chapitres">Le programme en entier</a>
+<a class="fs-foot" href="/presse/">Presse et publications</a>
+
+<a class="fs-foot" href="/chateau-de-sterrebeek/">Château de Sterrebeek</a>
+<a class="fs-foot" href="/mentions-legales/">Mentions légales</a>
+</div>
+</div>
+<p style="margin: 36px 0 0; font-size: 14px; color: #9a9482">© La Folie Servandoni, 2026</p>
+</footer>
+
+</div>
+</body></html>
