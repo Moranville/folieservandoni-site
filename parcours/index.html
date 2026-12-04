@@ -1,16 +1,16 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Folie Servandoni — Parcours</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/identite/griffon-v2/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#070b18"><meta name="msapplication-config" content="/browserconfig.xml"><link rel="canonical" href="https://folieservandoni.com/parcours/">
 <style>
 body{margin:0;background:#070b18}
-a{color:#f2b33d}a:hover{color:#ffd68a}
+a{color:var(--fs-link-on-dark)}a:hover{color:var(--fs-link-on-dark-hover)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 strong{font-weight:600}
-.fs-nav{color:#efe6cf;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.fs-nav:hover{color:#f2b33d}
+.fs-nav{color:var(--fs-text-on-dark);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-nav:hover{color:var(--fs-link-on-dark)}
 .fs-nav[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
-.fs-foot{color:#c9c1ab;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.fs-foot:hover{color:#f2b33d}
-.fs-skip{position:absolute;left:-9999px;top:12px;z-index:30;padding:12px 18px;background:#f2b33d;color:#150f02;text-decoration:none;font-size:16px}
-.fs-skip:hover{color:#150f02}
+.fs-foot{color:var(--fs-text-secondary);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fs-foot:hover{color:var(--fs-link-on-dark)}
+.fs-skip{position:absolute;left:-9999px;top:12px;z-index:30;padding:12px 18px;background:#f2b33d;color:var(--fs-text-on-accent);text-decoration:none;font-size:16px}
+.fs-skip:hover{color:var(--fs-text-on-accent)}
 .fs-skip:focus{left:12px}
 .fs-head{position:relative}
 .fs-menu{display:none}
@@ -58,22 +58,47 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 @media (prefers-reduced-motion:reduce){.fs-plan-cadre{transition:none}}
 @media (min-width:1107px){.fs-suite{display:flex}.fs-suite a{min-height:0}.fs-suite a:not(.fs-notice){display:none}}
 .fs-langue{position:relative}
-.fs-langue summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;color:#efe6cf}
+.fs-langue summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none;color:var(--fs-text-on-dark)}
 .fs-langue summary::-webkit-details-marker{display:none}
 .fs-langue summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .fs-langue[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .fs-langue ul{position:absolute;right:0;top:100%;z-index:25;margin:0;padding:6px 22px;list-style:none;min-width:150px;background:#070b18;border:1px solid rgba(239,230,207,0.22);letter-spacing:0.06em;text-transform:none;font-size:17px}
 .fs-langue li>*{display:flex;align-items:center;min-height:44px}
-.fs-langue [aria-current]{color:#9a9482}
+.fs-langue [aria-current]{color:var(--fs-text-muted)}
 .fs-menu .fs-langue ul{position:static;border:0;padding:0 0 0 18px}
 </style>
-<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}@font-face{font-family:Servandoni Initiale;src:url(/identite/griffon-v2/servandoni-initiale-v2.woff2)format("woff2"),url(/identite/griffon-v2/servandoni-initiale-v2.woff)format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+53}body[data-servandoni-hero]{--fs-ink:#070b18;--fs-ivory:#f3ead4;--fs-gold:#e9c88c;overflow-x:clip}body[data-servandoni-hero] ::selection{color:#070b18;background:#e9c88c}body[data-servandoni-hero] .fs-head{z-index:20;background:linear-gradient(#070b18e8,#070b1800);position:absolute;inset:0 0 auto}body[data-servandoni-hero] .fs-head .fs-logo{letter-spacing:.16em!important;font-size:15px!important}body[data-servandoni-hero] .fs-head .fs-nav{text-shadow:0 2px 12px #020610}body[data-servandoni-hero] .fs-head .fs-menu nav{background:#070b18f7;border-bottom:1px solid #e9c88c33}body[data-servandoni-hero] .fs-tour-intro{max-width:1440px;margin-inline:auto;scroll-margin-top:40px;padding-top:clamp(72px,8vw,128px)!important}body[data-servandoni-hero] .fs-tour-intro>div>p:first-child,body[data-servandoni-hero] .fs-tour-intro>div>p:nth-child(2){display:none}body[data-servandoni-hero] .fs-tour-intro h2{font-size:clamp(54px,6.5vw,96px)!important}body[data-servandoni-hero] .fs-tour-intro figure{max-width:500px;margin-inline:auto!important}.fs-hero{height:280svh;min-height:1600px;color:var(--fs-ivory);isolation:isolate;position:relative}.fs-hero__stage{--hero-scene-y:52%;background:radial-gradient(at 50% 54%,#172e3b 0,#0b1824 48%,#070b18 80%);height:100svh;min-height:660px;position:sticky;top:0;overflow:clip}.fs-hero__art{aspect-ratio:2172/724;width:100%;left:50%;top:var(--hero-scene-y);transform:translate(calc(-50% + var(--hero-pan-x,0px)), -50%);position:absolute;mask-image:linear-gradient(#0000,#000 8% 90%,#0000)}.fs-hero__image,.fs-hero__canvas,.fs-hero__shade,.fs-hero__lights{width:100%;height:100%;display:block;position:absolute;inset:0}.fs-hero__image{object-fit:contain}.fs-hero__canvas{opacity:0;pointer-events:none}.fs-hero[data-renderer=webgl] .fs-hero__canvas{opacity:1}.fs-hero__shade{pointer-events:none}.fs-hero__lights{pointer-events:none;mix-blend-mode:screen}.fs-hero__light{aspect-ratio:1;opacity:.5;background:radial-gradient(circle,#fff5d5 0%,#ffe1a0d9 8%,#ffc56880 24%,#ffb84c33 44%,#0000 72%);width:1.75%;display:block;position:absolute;transform:translate(-50%,-50%)scale(.9)}.fs-hero__light:after{content:"";background:#fff7da;border-radius:50%;width:8%;height:8%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px 1px #ffd17a66}.fs-hero[data-ambient=running] .fs-hero__light{animation:fs-lamp 4.2s ease-in-out var(--delay) infinite}@keyframes fs-lamp{0%,to{opacity:.26;transform:translate(-50%,-50%)scale(.82)}38%{opacity:1;transform:translate(-50%,-50%)scale(1.13)}66%{opacity:.48;transform:translate(-50%,-50%)scale(.94)}82%{opacity:.78;transform:translate(-50%,-50%)scale(1.04)}}.fs-hero__copy{inset-inline:0;top:var(--hero-scene-y);pointer-events:none;opacity:1;padding:0 3vw;position:absolute;transform:translateY(-50%)}.fs-hero__title{text-align:center;white-space:nowrap;letter-spacing:-.035em;color:#f5ecd8;text-shadow:0 2px 8px #0008;width:100%;margin:0;font-family:Cormorant Garamond,Georgia,serif;font-size:12.5vw;font-weight:400;line-height:.96;position:relative}.fs-hero__name{font-family:Servandoni Initiale,Cormorant Garamond,Georgia,serif}.fs-hero__description{text-wrap:balance;text-align:center;color:#f3ead4;text-shadow:0 3px 14px #000,0 3px 35px #000;width:min(560px,90vw);margin:20px 0 0;font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2.25vw,34px);font-style:italic;line-height:1.24;position:absolute;top:100%;left:50%;transform:translate(-50%)}.fs-hero__bottom{justify-content:center;align-items:flex-end;display:flex;position:absolute;inset:auto clamp(20px,5vw,72px) 5vh}.fs-hero__enter{color:#f3ead4;letter-spacing:.14em;text-transform:uppercase;flex-direction:column;align-items:center;gap:14px;min-height:44px;padding:12px 24px;font-size:15px;text-decoration:none;display:flex}.fs-hero__enter svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:20px;height:29px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.fs-hero__enter:hover svg{transform:translateY(4px)}.fs-hero__enter:hover{color:#e9c88c}.fs-hero__motion{min-height:44px;font:inherit;color:#f3ead4;cursor:pointer;background:#070b18a8;border:1px solid #e9c88c66;border-radius:0;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:15px;transition:background-color .2s,border-color .2s;display:inline-flex;position:absolute;bottom:8px;right:0}.fs-hero__motion[hidden]{display:none}.fs-hero__motion:hover{background:#17212b;border-color:#e9c88c}.fs-hero__motion svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:18px;height:18px}.fs-hero__motion .fs-hero__play-icon{display:none}.fs-hero__motion[aria-pressed=true] .fs-hero__play-icon{display:block}.fs-hero__motion[aria-pressed=true] .fs-hero__pause-icon{display:none}.fs-hero :focus-visible{outline-offset:6px;outline:2px solid #f3ead4}@media (width>=1900px){.fs-hero__title{font-size:min(12.5vw,280px)}}@media (width<=900px){.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:54%;min-height:660px}.fs-hero__art{width:145%}.fs-hero__description{max-width:450px;margin-top:22px}.fs-hero__bottom{bottom:4vh}}@media (width<=600px){body[data-servandoni-hero] .fs-head{padding:16px 20px!important}body[data-servandoni-hero] .fs-head .fs-logo{max-width:200px;letter-spacing:.12em!important;font-size:12px!important}.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:51%;min-height:640px}.fs-hero__art{width:250%}.fs-hero__title{letter-spacing:-.025em;font-size:17.8vw;line-height:.91}.fs-hero__title>span{display:block}.fs-hero__title>span:first-child{margin-bottom:8px;font-size:.76em;font-style:italic}.fs-hero__description{max-width:290px;margin-top:20px;font-size:23px}.fs-hero__bottom{justify-content:flex-start;align-items:center;bottom:28px}.fs-hero__enter{letter-spacing:.1em;align-items:flex-start;padding:8px 0;font-size:12px}.fs-hero__enter svg{height:24px}.fs-hero__motion{padding:10px;font-size:13px}body[data-servandoni-hero] .fs-tour-intro{gap:40px!important;padding-top:60px!important}}@media (height<=560px) and (width>=601px){.fs-hero{min-height:720px}.fs-hero__stage{--hero-scene-y:51%;min-height:470px}.fs-hero__title{font-size:10vw}.fs-hero__description{margin-top:15px;font-size:24px}.fs-hero__bottom{bottom:12px}}@media (prefers-reduced-motion:reduce){.fs-hero{height:auto;min-height:0}.fs-hero__stage{position:relative}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__light{opacity:.3;animation:none!important}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__canvas{display:none}.fs-hero__copy{opacity:1!important;transform:translateY(-50%)!important}.fs-hero__art{transform:translate(-50%,-50%)!important}.fs-hero__enter svg{transition:none}}.fs-hero:not([data-initialized]){height:auto;min-height:0}.fs-hero:not([data-initialized]) .fs-hero__stage{position:relative}
-</style></head><body>
-<div style="width: 100%; background: #070b18; color: #efe6cf; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow-x: clip">
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}@font-face{font-family:Servandoni Initiale;src:url(/identite/griffon-v2/servandoni-initiale-v2.woff2)format("woff2"),url(/identite/griffon-v2/servandoni-initiale-v2.woff)format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+53}body[data-servandoni-hero]{--fs-ink:#070b18;--fs-ivory:#f3ead4;--fs-gold:#e9c88c;overflow-x:clip}body[data-servandoni-hero] ::selection{color:var(--fs-text-on-selection);background:#e9c88c}body[data-servandoni-hero] .fs-head{z-index:20;background:linear-gradient(#070b18e8,#070b1800);position:absolute;inset:0 0 auto}body[data-servandoni-hero] .fs-head .fs-logo{letter-spacing:.16em!important;font-size:15px!important}body[data-servandoni-hero] .fs-head .fs-nav{text-shadow:0 2px 12px #020610}body[data-servandoni-hero] .fs-head .fs-menu nav{background:#070b18f7;border-bottom:1px solid #e9c88c33}body[data-servandoni-hero] .fs-tour-intro{max-width:1440px;margin-inline:auto;scroll-margin-top:40px;padding-top:clamp(72px,8vw,128px)!important}body[data-servandoni-hero] .fs-tour-intro>div>p:first-child,body[data-servandoni-hero] .fs-tour-intro>div>p:nth-child(2){display:none}body[data-servandoni-hero] .fs-tour-intro h2{font-size:clamp(54px,6.5vw,96px)!important}body[data-servandoni-hero] .fs-tour-intro figure{max-width:500px;margin-inline:auto!important}.fs-hero{height:280svh;min-height:1600px;color:var(--fs-text-on-dark);isolation:isolate;position:relative}.fs-hero__stage{--hero-scene-y:52%;background:radial-gradient(at 50% 54%,#172e3b 0,#0b1824 48%,#070b18 80%);height:100svh;min-height:660px;position:sticky;top:0;overflow:clip}.fs-hero__art{aspect-ratio:2172/724;width:100%;left:50%;top:var(--hero-scene-y);transform:translate(calc(-50% + var(--hero-pan-x,0px)), -50%);position:absolute;mask-image:linear-gradient(#0000,#000 8% 90%,#0000)}.fs-hero__image,.fs-hero__canvas,.fs-hero__shade,.fs-hero__lights{width:100%;height:100%;display:block;position:absolute;inset:0}.fs-hero__image{object-fit:contain}.fs-hero__canvas{opacity:0;pointer-events:none}.fs-hero[data-renderer=webgl] .fs-hero__canvas{opacity:1}.fs-hero__shade{pointer-events:none}.fs-hero__lights{pointer-events:none;mix-blend-mode:screen}.fs-hero__light{aspect-ratio:1;opacity:.5;background:radial-gradient(circle,#fff5d5 0%,#ffe1a0d9 8%,#ffc56880 24%,#ffb84c33 44%,#0000 72%);width:1.75%;display:block;position:absolute;transform:translate(-50%,-50%)scale(.9)}.fs-hero__light:after{content:"";background:#fff7da;border-radius:50%;width:8%;height:8%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px 1px #ffd17a66}.fs-hero[data-ambient=running] .fs-hero__light{animation:fs-lamp 4.2s ease-in-out var(--delay) infinite}@keyframes fs-lamp{0%,to{opacity:.26;transform:translate(-50%,-50%)scale(.82)}38%{opacity:1;transform:translate(-50%,-50%)scale(1.13)}66%{opacity:.48;transform:translate(-50%,-50%)scale(.94)}82%{opacity:.78;transform:translate(-50%,-50%)scale(1.04)}}.fs-hero__copy{inset-inline:0;top:var(--hero-scene-y);pointer-events:none;opacity:1;padding:0 3vw;position:absolute;transform:translateY(-50%)}.fs-hero__title{text-align:center;white-space:nowrap;letter-spacing:-.035em;color:var(--fs-text-on-dark);text-shadow:0 2px 8px #0008;width:100%;margin:0;font-family:Cormorant Garamond,Georgia,serif;font-size:12.5vw;font-weight:400;line-height:.96;position:relative}.fs-hero__name{font-family:Servandoni Initiale,Cormorant Garamond,Georgia,serif}.fs-hero__description{text-wrap:balance;text-align:center;color:var(--fs-text-on-dark);text-shadow:0 3px 14px #000,0 3px 35px #000;width:min(560px,90vw);margin:20px 0 0;font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2.25vw,34px);font-style:italic;line-height:1.24;position:absolute;top:100%;left:50%;transform:translate(-50%)}.fs-hero__bottom{justify-content:center;align-items:flex-end;display:flex;position:absolute;inset:auto clamp(20px,5vw,72px) 5vh}.fs-hero__enter{color:var(--fs-text-on-dark);letter-spacing:.14em;text-transform:uppercase;flex-direction:column;align-items:center;gap:14px;min-height:44px;padding:12px 24px;font-size:15px;text-decoration:none;display:flex}.fs-hero__enter svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:20px;height:29px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.fs-hero__enter:hover svg{transform:translateY(4px)}.fs-hero__enter:hover{color:var(--fs-link-on-dark-soft)}.fs-hero__motion{min-height:44px;font:inherit;color:var(--fs-text-on-dark);cursor:pointer;background:#070b18a8;border:1px solid #e9c88c66;border-radius:0;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:15px;transition:background-color .2s,border-color .2s;display:inline-flex;position:absolute;bottom:8px;right:0}.fs-hero__motion[hidden]{display:none}.fs-hero__motion:hover{background:#17212b;border-color:#e9c88c}.fs-hero__motion svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:18px;height:18px}.fs-hero__motion .fs-hero__play-icon{display:none}.fs-hero__motion[aria-pressed=true] .fs-hero__play-icon{display:block}.fs-hero__motion[aria-pressed=true] .fs-hero__pause-icon{display:none}.fs-hero :focus-visible{outline-offset:6px;outline:2px solid #f3ead4}@media (width>=1900px){.fs-hero__title{font-size:min(12.5vw,280px)}}@media (width<=900px){.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:54%;min-height:660px}.fs-hero__art{width:145%}.fs-hero__description{max-width:450px;margin-top:22px}.fs-hero__bottom{bottom:4vh}}@media (width<=600px){body[data-servandoni-hero] .fs-head{padding:16px 20px!important}body[data-servandoni-hero] .fs-head .fs-logo{max-width:200px;letter-spacing:.12em!important;font-size:12px!important}.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:51%;min-height:640px}.fs-hero__art{width:250%}.fs-hero__title{letter-spacing:-.025em;font-size:17.8vw;line-height:.91}.fs-hero__title>span{display:block}.fs-hero__title>span:first-child{margin-bottom:8px;font-size:.76em;font-style:italic}.fs-hero__description{max-width:290px;margin-top:20px;font-size:23px}.fs-hero__bottom{justify-content:flex-start;align-items:center;bottom:28px}.fs-hero__enter{letter-spacing:.1em;align-items:flex-start;padding:8px 0;font-size:12px}.fs-hero__enter svg{height:24px}.fs-hero__motion{padding:10px;font-size:13px}body[data-servandoni-hero] .fs-tour-intro{gap:40px!important;padding-top:60px!important}}@media (height<=560px) and (width>=601px){.fs-hero{min-height:720px}.fs-hero__stage{--hero-scene-y:51%;min-height:470px}.fs-hero__title{font-size:10vw}.fs-hero__description{margin-top:15px;font-size:24px}.fs-hero__bottom{bottom:12px}}@media (prefers-reduced-motion:reduce){.fs-hero{height:auto;min-height:0}.fs-hero__stage{position:relative}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__light{opacity:.3;animation:none!important}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__canvas{display:none}.fs-hero__copy{opacity:1!important;transform:translateY(-50%)!important}.fs-hero__art{transform:translate(-50%,-50%)!important}.fs-hero__enter svg{transition:none}}.fs-hero:not([data-initialized]){height:auto;min-height:0}.fs-hero:not([data-initialized]) .fs-hero__stage{position:relative}
+</style><style id="fs-design-system">/* Référence commune du site, de l'aperçu et de la publication ciblée.
+   L'ivoire du titre et des textes principaux sur fond sombre est #efe6cf. */
+:root {
+  --fs-color-ivory: #efe6cf;
+  --fs-text-on-dark: var(--fs-color-ivory);
+  --fs-text-secondary: #c9c1ab;
+  --fs-text-muted: #9a9482;
+  --fs-text-on-paper: #0e1730;
+  --fs-text-on-paper-secondary: #414963;
+  --fs-text-on-paper-muted: #5b6076;
+  --fs-text-on-paper-warm: #5c4829;
+  --fs-link-on-dark: #f2b33d;
+  --fs-link-on-dark-hover: #ffd68a;
+  --fs-link-on-dark-soft: #e9c88c;
+  --fs-link-on-paper: #6d4b0e;
+  --fs-text-on-accent: #150f02;
+  --fs-text-on-selection: #070b18;
+  --fs-font-fallback: Georgia, serif;
+  --fs-font-display: 'Cormorant Garamond', var(--fs-font-fallback);
+  --fs-font-body: 'EB Garamond', var(--fs-font-fallback);
+  --fs-font-initial: 'Servandoni Initiale', var(--fs-font-display);
+}
+:root:lang(zh) { --fs-font-fallback: Georgia, 'Noto Serif SC', serif; }
+:root:lang(ja) { --fs-font-fallback: Georgia, 'Noto Serif JP', serif; }
+:root:lang(ko) { --fs-font-fallback: Georgia, 'Noto Serif KR', serif; }
+:where(body) { color: var(--fs-text-on-dark); font-family: var(--fs-font-body); }</style></head><body>
+<div style="width: 100%; background: #070b18; color: var(--fs-text-on-dark); font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow-x: clip">
 <a class="fs-skip" href="#contenu">Aller au contenu</a>
 
 <header class="fs-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 22px clamp(20px, 5vw, 72px)">
-<a class="fs-logo" href="/" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #efe6cf; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">La Folie Servandoni</a>
+<a class="fs-logo" href="/" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fs-text-on-dark); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px">La Folie Servandoni</a>
 <nav class="fs-desk" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase">
 <a class="fs-nav" href="/">Accueil</a>
 <a class="fs-nav" href="/reservation/">Réservation</a>
@@ -101,16 +126,16 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(52px, 6.4vw, 100px); line-height: 0.98">Parcours</h1>
 <div style="flex: 1 1 380px; min-width: 0; max-width: 600px">
 <p style="margin: 0; font-size: 20px; line-height: 1.5">Parcours de 1&nbsp;300&nbsp;m sur 7&nbsp;ha de parc entièrement clos de murs. Durée&nbsp;: environ une heure, sans entracte. En soirée, fermeture à 22&nbsp;h.</p>
-<p style="margin: 12px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #c9c1ab">Les allées balisées sont la salle. Le jardin est la scène. Les acteurs sont immobiles et éclairés. Le parcours du spectateur révèle pas à pas la mise en scène.</p>
+<p style="margin: 12px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: var(--fs-text-secondary)">Les allées balisées sont la salle. Le jardin est la scène. Les acteurs sont immobiles et éclairés. Le parcours du spectateur révèle pas à pas la mise en scène.</p>
 </div>
 </header>
 
 <section aria-labelledby="pas-a-pas" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: clamp(28px, 4vw, 48px); padding: 22px 0; border-top: 1px solid rgba(239,230,207,0.14); border-bottom: 1px solid rgba(239,230,207,0.14)">
 <div style="flex: 1 1 320px; min-width: 0">
 <h2 id="pas-a-pas" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1">Le Tour, pas à pas</h2>
-<p style="margin: 8px 0 0; color: #c9c1ab">Sur place, le programme vous accompagne sur votre téléphone, d’un tableau au suivant.</p>
+<p style="margin: 8px 0 0; color: var(--fs-text-secondary)">Sur place, le programme vous accompagne sur votre téléphone, d’un tableau au suivant.</p>
 </div>
-<a href="/tour-pas-a-pas/" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 34px); text-decoration: none; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; background: #f2b33d; color: #150f02">Commencer le Tour</a>
+<a href="/tour-pas-a-pas/" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 34px); text-decoration: none; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; background: #f2b33d; color: var(--fs-text-on-accent)">Commencer le Tour</a>
 </section>
 
 <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: clamp(28px, 4vw, 56px)">
@@ -192,13 +217,13 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <div style="flex: 2 1 380px; min-width: 0">
 <section aria-labelledby="distribution">
 <h2 id="distribution" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1">Distribution</h2>
-<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 22px; color: #c9c1ab">Par ordre d’entrée en scène</p>
+<p style="margin: 4px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 22px; color: var(--fs-text-secondary)">Par ordre d’entrée en scène</p>
 <ol style="list-style: none; margin: 18px 0 0; padding: 0; border-bottom: 1px solid rgba(239,230,207,0.14)">
 <li id="t-1" class="fs-d">
 <a class="fs-voir" href="#t-1" aria-label="Montrer sur le plan : tableau I, Le temple de la Sagesse" style="flex: 0 0 56px"><img src="/_astro/tableau-01.CcitZ72d_1ANTaa.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>I. Le temple de la Sagesse</strong> <em>— La folie d’être sage</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Un temple à sept colonnes dédié à Minerve, déesse de la sagesse. Le siècle des Lumières espérait voir la raison gouverner le monde.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Un temple à sept colonnes dédié à Minerve, déesse de la sagesse. Le siècle des Lumières espérait voir la raison gouverner le monde.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-1">Lire la notice</a><a href="#t-2">Tableau suivant</a></p>
 </div>
 </li>
@@ -206,7 +231,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-2" aria-label="Montrer sur le plan : tableau II, L’étang miroir" style="flex: 0 0 56px"><img src="/_astro/tableau-02.C81CHABe_Z19dxlS.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>II. L’étang miroir</strong> <em>— Le miroir de la folie</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Dédoubler sa propriété dans un étang&nbsp;: un rêve de banquier.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Dédoubler sa propriété dans un étang&nbsp;: un rêve de banquier.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-2">Lire la notice</a><a href="#t-3">Tableau suivant</a></p>
 </div>
 </li>
@@ -214,7 +239,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-3" aria-label="Montrer sur le plan : tableau III, La façade avant de la Folie" style="flex: 0 0 56px"><img src="/_astro/tableau-03.B1W9qK7l_1VD5ex.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>III. La façade avant de la Folie</strong> <em>— La folie vue de face</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Le trompe-l’œil&nbsp;: le plan d’eau que l’on croit rectangulaire est un trapèze, et la Folie paraît plus grande.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Le trompe-l’œil&nbsp;: le plan d’eau que l’on croit rectangulaire est un trapèze, et la Folie paraît plus grande.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-3">Lire la notice</a><a href="#t-4">Tableau suivant</a></p>
 </div>
 </li>
@@ -222,7 +247,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-4" aria-label="Montrer sur le plan : tableau IV, L’entrée d’honneur" style="flex: 0 0 56px"><img src="/_astro/tableau-04.AUsd5yZ1_1185GF.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>IV. L’entrée d’honneur</strong> <em>— La folie des grandeurs</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Un joli petit château rêvait d’une grande double entrée…</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Un joli petit château rêvait d’une grande double entrée…</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-4">Lire la notice</a><a href="#t-5">Tableau suivant</a></p>
 </div>
 </li>
@@ -230,7 +255,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-5" aria-label="Montrer sur le plan : tableau V, La façade arrière de la Folie" style="flex: 0 0 56px"><img src="/_astro/tableau-05.BZtwA_pD_Z2rQngC.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>V. La façade arrière de la Folie</strong> <em>— L’envers de la folie</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Le même trapèze vu de l’autre bout&nbsp;: la Folie paraît plus proche et moins grande.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Le même trapèze vu de l’autre bout&nbsp;: la Folie paraît plus proche et moins grande.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-5">Lire la notice</a><a href="#t-6">Tableau suivant</a></p>
 </div>
 </li>
@@ -238,7 +263,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-6" aria-label="Montrer sur le plan : tableau VI, Le pavillon d’Amour" style="flex: 0 0 56px"><img src="/_astro/tableau-06.4N-WUw9U_ZnJ1pY.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>VI. Le pavillon d’Amour</strong> <em>— La folie d’aimer</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Une tour cachée dans un jardin anglais&nbsp;: le siècle galant, le siècle de toutes les folies…</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Une tour cachée dans un jardin anglais&nbsp;: le siècle galant, le siècle de toutes les folies…</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-6">Lire la notice</a><a href="#t-7">Tableau suivant</a></p>
 </div>
 </li>
@@ -246,7 +271,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-7" aria-label="Montrer sur le plan : tableau VII, La roseraie" style="flex: 0 0 56px"><img src="/_astro/tableau-07.Bvd7IjMs_ZBHYWj.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>VII. La roseraie</strong> <em>— La folie des roses</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Des roses venues de Chine qui fleurissent et refleurissent&nbsp;: les paysagistes en sont devenus fous.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Des roses venues de Chine qui fleurissent et refleurissent&nbsp;: les paysagistes en sont devenus fous.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-7">Lire la notice</a><a href="#t-8">Tableau suivant</a></p>
 </div>
 </li>
@@ -254,7 +279,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-8" aria-label="Montrer sur le plan : tableau VIII, Les Quatre Saisons" style="flex: 0 0 56px"><img src="/_astro/tableau-08.CTdNtkum_Z2u02U6.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>VIII. Les Quatre Saisons</strong> <em>— Le temps des folies</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Quatre statues qui ont échappé à la folie des démolisseurs et poursuivent la ronde des saisons.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Quatre statues qui ont échappé à la folie des démolisseurs et poursuivent la ronde des saisons.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-8">Lire la notice</a><a href="#t-9">Tableau suivant</a></p>
 </div>
 </li>
@@ -262,7 +287,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-9" aria-label="Montrer sur le plan : tableau IX, La gloriette de l’Impératrice" style="flex: 0 0 56px"><img src="/_astro/tableau-09.Dr5pT51j_U6KeS.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>IX. La gloriette de l’Impératrice</strong> <em>— La folie du pouvoir</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Une gloriette à la gloire d’un monde bientôt révolu.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Une gloriette à la gloire d’un monde bientôt révolu.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-9">Lire la notice</a><a href="#t-10">Tableau suivant</a></p>
 </div>
 </li>
@@ -270,7 +295,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-10" aria-label="Montrer sur le plan : tableau X, Le couple de platanes" style="flex: 0 0 56px"><img src="/_astro/tableau-10.CoEqydZb_ZHQcH.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>X. Le couple de platanes</strong> <em>— La folie des géants</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Quand la nature, que l’on voulait ordonnée et alignée, devient exubérante…</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Quand la nature, que l’on voulait ordonnée et alignée, devient exubérante…</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-10">Lire la notice</a><a href="#t-11">Tableau suivant</a></p>
 </div>
 </li>
@@ -278,7 +303,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-11" aria-label="Montrer sur le plan : tableau XI, L’orangerie Louis XVI" style="flex: 0 0 56px"><img src="/_astro/tableau-11.CvTiTsY__6a3K4.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>XI. L’orangerie Louis&nbsp;XVI</strong> <em>— La folie exotique</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Mettre des plantes exotiques au jardin, puis les rentrer l’hiver dans l’orangerie, est-ce bien raisonnable&nbsp;?</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Mettre des plantes exotiques au jardin, puis les rentrer l’hiver dans l’orangerie, est-ce bien raisonnable&nbsp;?</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-11">Lire la notice</a><a href="#t-12">Tableau suivant</a></p>
 </div>
 </li>
@@ -286,7 +311,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-voir" href="#t-12" aria-label="Montrer sur le plan : tableau XII, La serre ornementale" style="flex: 0 0 56px"><img src="/_astro/tableau-12.Cusa9F3N_20jEQe.webp" width="2592" height="2300" alt="" loading="lazy" style="display: block; width: 56px; height: 56px; object-fit: cover"></a>
 <div style="min-width: 0">
 <p style="margin: 0; line-height: 1.35"><strong>XII. La serre ornementale</strong> <em>— La folie tropicale</em></p>
-<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #c9c1ab">Utiliser l’effet de serre pour faire pousser les tropiques, une extravagance sous verre.</p>
+<p style="margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--fs-text-secondary)">Utiliser l’effet de serre pour faire pousser les tropiques, une extravagance sous verre.</p>
 <p class="fs-suite"><a class="fs-notice" href="/tableaux/#tableau-12">Lire la notice</a><a href="#vue">Tout le plan</a></p>
 </div>
 </li>
@@ -304,11 +329,11 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 
 </main>
 
-<footer style="border-top: 1px solid rgba(239,230,207,0.14); background: #070b18; color: #efe6cf; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px) 40px">
+<footer style="border-top: 1px solid rgba(239,230,207,0.14); background: #070b18; color: var(--fs-text-on-dark); padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px) 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 28px 72px; font-size: 16px">
 <div style="flex: 1 1 300px; min-width: 0">
 <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase">La Folie Servandoni</p>
-<p style="margin: 14px 0 0; color: #c9c1ab">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
+<p style="margin: 14px 0 0; color: var(--fs-text-secondary)">«&nbsp;Kasteeldomein van Sterrebeek&nbsp;»<br>Entrée en face du 79 Zeenstraat<br>1933 STERREBEEK</p>
 </div>
 <div style="display: flex; flex-direction: column; min-width: 220px">
 <a class="fs-foot" href="mailto:info@folieservandoni.com">info@folieservandoni.com</a>
@@ -323,7 +348,7 @@ a:hover .fs-spot,a:focus-visible .fs-spot{fill:rgba(242,179,61,0.42);stroke:#0e1
 <a class="fs-foot" href="/mentions-legales/">Mentions légales</a>
 </div>
 </div>
-<p style="margin: 36px 0 0; font-size: 14px; color: #9a9482">© La Folie Servandoni, 2026</p>
+<p style="margin: 36px 0 0; font-size: 14px; color: var(--fs-text-muted)">© La Folie Servandoni, 2026</p>
 </footer>
 
 </div>
