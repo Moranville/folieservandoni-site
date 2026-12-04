@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Folie Servandoni — Le Tour, pas à pas</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/identite/griffon-v2/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#070b18"><meta name="msapplication-config" content="/browserconfig.xml"><link rel="canonical" href="https://folieservandoni.com/tour-pas-a-pas/">
+<style>
+body{margin:0;background:#070b18}
+.g-guide{--m:clamp(18px,5vw,40px);--accent:#f2b33d}
+.g-guide a{color:var(--accent)}
+.g-guide a:hover{color:#ffd68a}
+.g-guide a:focus-visible,.g-guide summary:focus-visible,.g-guide button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.g-guide strong{font-weight:600}
+.g-guide sup{line-height:0}
+.g-guide h1{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,9vw,54px);line-height:1.05}
+.g-guide p{margin:14px 0 0}
+.g-col{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:980px;margin:0 auto}
+.g-tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px var(--m);border-bottom:1px solid rgba(239,230,207,0.14)}
+.g-guide .g-tete a{display:inline-flex;align-items:center;min-height:48px;white-space:nowrap;text-decoration:none;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#c9c1ab}
+.g-guide .g-tete a:first-child{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;letter-spacing:0.18em;color:#efe6cf}
+.g-guide main{flex:1;display:flex;flex-direction:column}
+.g-ecran{display:none;flex:1;flex-direction:column;scroll-margin-top:100vh}
+.g-ecran:target{display:flex}
+.g-guide:not(:has(.g-ecran:target)) .g-ici{display:flex}
+.g-corps{padding:26px var(--m) 30px}
+.g-guide .g-sur{margin:0 0 12px;font-size:13px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent)}
+.g-guide .g-sous{margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;line-height:1.2;color:var(--accent)}
+.g-guide .g-intro{margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;line-height:1.35;color:#c9c1ab}
+.g-faits{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid rgba(239,230,207,0.14)}
+.g-faits li{padding:12px 0;border-bottom:1px solid rgba(239,230,207,0.14)}
+.g-duo{margin-top:22px}
+.g-guide figure{margin:0}
+.g-guide figure img{display:block;width:100%;height:auto;background:#10172b}
+.g-guide figcaption{margin-top:8px;font-size:15px;font-style:italic;color:#9a9482}
+.g-guide .g-illustration{margin-top:20px}
+.g-texte{max-width:62ch}
+.g-guide .g-regard{padding-left:14px;border-left:2px solid var(--accent);color:#c9c1ab}
+.g-plus,.g-media{margin-top:18px;border-top:1px solid rgba(239,230,207,0.14);border-bottom:1px solid rgba(239,230,207,0.14)}
+.g-plus+.g-media,.g-media+.g-media{margin-top:0;border-top:0}
+.g-guide details[open]{padding-bottom:18px}
+.g-guide summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)}
+.g-guide summary::-webkit-details-marker{display:none}
+.g-guide summary::after{content:"";width:8px;height:8px;margin-right:4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.g-guide details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.g-guide summary+p{margin-top:0}
+.g-guide audio,.g-guide video{display:block;width:100%}
+.g-aides{display:flex;flex-direction:column;align-items:flex-start;margin-top:22px}
+.g-guide .g-aides a{display:inline-flex;align-items:center;min-height:48px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;text-underline-offset:6px}
+.g-guide .g-bas{position:sticky;bottom:0;z-index:4;display:flex;flex-direction:column;gap:4px;margin:auto 0 0;padding:10px var(--m) max(12px,env(safe-area-inset-bottom));background:#070b18;border-top:1px solid rgba(239,230,207,0.2)}
+.g-guide .g-suivant{display:flex;align-items:center;gap:14px;min-height:60px;box-sizing:border-box;padding:8px 20px;background:var(--accent);color:#150f02;text-decoration:none}
+.g-guide .g-suivant:hover{background:#ffd68a;color:#150f02}
+.g-suivant small{flex:none;font-size:12px;letter-spacing:0.16em;text-transform:uppercase}
+.g-suivant span{flex:1;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;line-height:1.15}
+.g-suivant b{flex:none;font-weight:400;font-size:24px}
+.g-guide .g-second{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;text-underline-offset:6px}
+.g-guide .g-reprise{display:none}
+.g-guide.g-en-cours .g-reprise{display:flex}
+.g-guide.g-en-cours .g-commencer{display:none}
+.g-liste{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid rgba(239,230,207,0.14)}
+.g-guide .g-liste a{display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 0;border-bottom:1px solid rgba(239,230,207,0.14);color:#efe6cf;text-decoration:none}
+.g-liste b{flex:0 0 44px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:22px;text-align:center;color:var(--accent)}
+.g-liste span{flex:1;min-width:0;font-size:20px;line-height:1.25}
+.g-liste em{display:block;font-size:16px;color:#9a9482}
+.g-liste a[aria-current]::after{content:attr(data-marque);flex:none;max-width:96px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;text-align:right;color:var(--accent)}
+.g-plan{display:none;width:100%;max-width:560px;margin:0 auto}
+.g-plan-fenetre{overflow:hidden}
+.g-plan-cadre{position:relative;background:#f3ead6;transform-origin:0 0;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--s,1))}
+.g-guide .g-plan img{background:none;mix-blend-mode:multiply}
+.g-plan svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.g-plan a{pointer-events:none}
+.g-zone{fill:rgba(242,179,61,0);cursor:pointer}
+.g-rep{display:none;fill:none;stroke:#0e1730;stroke-width:14px}
+.g-guide .g-consigne{margin-top:18px;font-size:22px;line-height:1.4}
+.g-guide .g-valider,.g-guide .g-note{font-size:16px;color:#9a9482}
+.g-ordi{display:none}
+.g-qr{width:220px;margin-top:24px;background:#efe6cf}
+.g-qr svg{display:block;width:100%;height:auto}
+.g-reessayer{min-height:48px;margin-top:10px;padding:0 16px;border:1px solid currentColor;background:none;color:var(--accent);font:inherit;font-size:15px;cursor:pointer}
+@media (min-width:700px) and (max-width:1099px){.g-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}.g-texte>p:first-child{margin-top:0}.g-aides{flex-direction:row;flex-wrap:wrap;gap:0 28px}}
+@media (min-width:1100px){.g-guide{display:grid;grid-template-columns:minmax(0,460px) minmax(0,400px);justify-content:center;align-items:start;gap:80px}.g-col{width:100%;border-left:1px solid rgba(239,230,207,0.14);border-right:1px solid rgba(239,230,207,0.14)}.g-ordi{display:block;position:sticky;top:0;padding-top:120px}.g-ordi h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1.1}}
+.fs-mot{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:60px;fill:#141414;stroke:#141414;stroke-width:1.6px;text-anchor:middle;dominant-baseline:middle}
+.fs-rue{font-family:'Cormorant Garamond',Georgia,serif;fill:#141414;text-anchor:middle;dominant-baseline:middle;font-style:italic;font-weight:500;font-size:48px}
+.fs-park{font-family:'Cormorant Garamond',Georgia,serif;fill:#141414;text-anchor:middle;dominant-baseline:middle;font-weight:600;font-size:52px;letter-spacing:0.06em}
+.fs-fl{fill:#141414}
+.g-guide:has(.g-vers:target) .g-plan,.g-guide:not(:has(.g-ecran:target)):has(.g-vers.g-ici) .g-plan{display:block}
+.g-guide:has(#tour-plan:target) .g-plan,.g-guide:not(:has(.g-ecran:target)):has(#tour-plan.g-ici) .g-plan{display:block}
+.g-guide:has(#tour-plan:target) .g-plan a,.g-guide:not(:has(.g-ecran:target)):has(#tour-plan.g-ici) .g-plan a{pointer-events:auto}
+@media (max-width:699px){.g-guide:has(#tour-plan:target) .g-plan-fenetre,.g-guide:not(:has(.g-ecran:target)):has(#tour-plan.g-ici) .g-plan-fenetre{overflow:auto;max-height:60vh}.g-guide:has(#tour-plan:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#tour-plan.g-ici) .g-plan-cadre{width:220%}}
+.g-guide:has(#vers-etang:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#vers-etang.g-ici) .g-plan-cadre{--s:2.4;--tx:-57.0%;--ty:0.0%}
+.g-guide:has(#vers-etang:target) .g-rep-etang,.g-guide:not(:has(.g-ecran:target)):has(#vers-etang.g-ici) .g-rep-etang{display:block}
+.g-guide:has(#vers-facade-avant:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#vers-facade-avant.g-ici) .g-plan-cadre{--s:2.4;--tx:-110.5%;--ty:-36.2%}
+.g-guide:has(#vers-facade-avant:target) .g-rep-facade-avant,.g-guide:not(:has(.g-ecran:target)):has(#vers-facade-avant.g-ici) .g-rep-facade-avant{display:block}
+.g-guide:has(#vers-entree-d-honneur:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#vers-entree-d-honneur.g-ici) .g-plan-cadre{--s:2.4;--tx:-140.0%;--ty:-100.8%}
+.g-guide:has(#vers-entree-d-honneur:target) .g-rep-entree-d-honneur,.g-guide:not(:has(.g-ecran:target)):has(#vers-entree-d-honneur.g-ici) .g-rep-entree-d-honneur{display:block}
+.g-guide:has(#vers-facade-arriere:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#vers-facade-arriere.g-ici) .g-plan-cadre{--s:2.4;--tx:-111.9%;--ty:-140.0%}
+.g-guide:has(#vers-facade-arriere:target) .g-rep-facade-arriere,.g-guide:not(:has(.g-ecran:target)):has(#vers-facade-arriere.g-ici) .g-rep-facade-arriere{display:block}
+.g-guide:has(#vers-pavillon-d-amour:target) .g-plan-cadre,.g-guide:not(:has(.g-ecran:target)):has(#vers-pavillon-d-amour.g-ici) .g-plan-cadre{--s:2.4;--tx:-29.6%;--ty:-140.0%}
+.g-guide:has(#vers-pavillon-d-amour:target) .g-rep-pavillon-d-amour,.g-guide:not(:has(.g-ecran:target)):has(#vers-pavillon-d-amour.g-ici) .g-rep-pavillon-d-amour{display:block}
+</style>
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}@font-face{font-family:Servandoni Initiale;src:url(/identite/griffon-v2/servandoni-initiale-v2.woff2)format("woff2"),url(/identite/griffon-v2/servandoni-initiale-v2.woff)format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+53}body[data-servandoni-hero]{--fs-ink:#070b18;--fs-ivory:#f3ead4;--fs-gold:#e9c88c;overflow-x:clip}body[data-servandoni-hero] ::selection{color:#070b18;background:#e9c88c}body[data-servandoni-hero] .fs-head{z-index:20;background:linear-gradient(#070b18e8,#070b1800);position:absolute;inset:0 0 auto}body[data-servandoni-hero] .fs-head .fs-logo{letter-spacing:.16em!important;font-size:15px!important}body[data-servandoni-hero] .fs-head .fs-nav{text-shadow:0 2px 12px #020610}body[data-servandoni-hero] .fs-head .fs-menu nav{background:#070b18f7;border-bottom:1px solid #e9c88c33}body[data-servandoni-hero] .fs-tour-intro{max-width:1440px;margin-inline:auto;scroll-margin-top:40px;padding-top:clamp(72px,8vw,128px)!important}body[data-servandoni-hero] .fs-tour-intro>div>p:first-child,body[data-servandoni-hero] .fs-tour-intro>div>p:nth-child(2){display:none}body[data-servandoni-hero] .fs-tour-intro h2{font-size:clamp(54px,6.5vw,96px)!important}body[data-servandoni-hero] .fs-tour-intro figure{max-width:500px;margin-inline:auto!important}.fs-hero{height:280svh;min-height:1600px;color:var(--fs-ivory);isolation:isolate;position:relative}.fs-hero__stage{--hero-scene-y:52%;background:radial-gradient(at 50% 54%,#172e3b 0,#0b1824 48%,#070b18 80%);height:100svh;min-height:660px;position:sticky;top:0;overflow:clip}.fs-hero__art{aspect-ratio:2172/724;width:100%;left:50%;top:var(--hero-scene-y);transform:translate(calc(-50% + var(--hero-pan-x,0px)), -50%);position:absolute;mask-image:linear-gradient(#0000,#000 8% 90%,#0000)}.fs-hero__image,.fs-hero__canvas,.fs-hero__shade,.fs-hero__lights{width:100%;height:100%;display:block;position:absolute;inset:0}.fs-hero__image{object-fit:contain}.fs-hero__canvas{opacity:0;pointer-events:none}.fs-hero[data-renderer=webgl] .fs-hero__canvas{opacity:1}.fs-hero__shade{pointer-events:none}.fs-hero__lights{pointer-events:none;mix-blend-mode:screen}.fs-hero__light{aspect-ratio:1;opacity:.5;background:radial-gradient(circle,#fff5d5 0%,#ffe1a0d9 8%,#ffc56880 24%,#ffb84c33 44%,#0000 72%);width:1.75%;display:block;position:absolute;transform:translate(-50%,-50%)scale(.9)}.fs-hero__light:after{content:"";background:#fff7da;border-radius:50%;width:8%;height:8%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px 1px #ffd17a66}.fs-hero[data-ambient=running] .fs-hero__light{animation:fs-lamp 4.2s ease-in-out var(--delay) infinite}@keyframes fs-lamp{0%,to{opacity:.26;transform:translate(-50%,-50%)scale(.82)}38%{opacity:1;transform:translate(-50%,-50%)scale(1.13)}66%{opacity:.48;transform:translate(-50%,-50%)scale(.94)}82%{opacity:.78;transform:translate(-50%,-50%)scale(1.04)}}.fs-hero__copy{inset-inline:0;top:var(--hero-scene-y);pointer-events:none;opacity:1;padding:0 3vw;position:absolute;transform:translateY(-50%)}.fs-hero__title{text-align:center;white-space:nowrap;letter-spacing:-.035em;color:#f5ecd8;text-shadow:0 2px 8px #0008;width:100%;margin:0;font-family:Cormorant Garamond,Georgia,serif;font-size:12.5vw;font-weight:400;line-height:.96;position:relative}.fs-hero__name{font-family:Servandoni Initiale,Cormorant Garamond,Georgia,serif}.fs-hero__description{text-wrap:balance;text-align:center;color:#f3ead4;text-shadow:0 3px 14px #000,0 3px 35px #000;width:min(560px,90vw);margin:20px 0 0;font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2.25vw,34px);font-style:italic;line-height:1.24;position:absolute;top:100%;left:50%;transform:translate(-50%)}.fs-hero__bottom{justify-content:center;align-items:flex-end;display:flex;position:absolute;inset:auto clamp(20px,5vw,72px) 5vh}.fs-hero__enter{color:#f3ead4;letter-spacing:.14em;text-transform:uppercase;flex-direction:column;align-items:center;gap:14px;min-height:44px;padding:12px 24px;font-size:15px;text-decoration:none;display:flex}.fs-hero__enter svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:20px;height:29px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.fs-hero__enter:hover svg{transform:translateY(4px)}.fs-hero__enter:hover{color:#e9c88c}.fs-hero__motion{min-height:44px;font:inherit;color:#f3ead4;cursor:pointer;background:#070b18a8;border:1px solid #e9c88c66;border-radius:0;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:15px;transition:background-color .2s,border-color .2s;display:inline-flex;position:absolute;bottom:8px;right:0}.fs-hero__motion[hidden]{display:none}.fs-hero__motion:hover{background:#17212b;border-color:#e9c88c}.fs-hero__motion svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:18px;height:18px}.fs-hero__motion .fs-hero__play-icon{display:none}.fs-hero__motion[aria-pressed=true] .fs-hero__play-icon{display:block}.fs-hero__motion[aria-pressed=true] .fs-hero__pause-icon{display:none}.fs-hero :focus-visible{outline-offset:6px;outline:2px solid #f3ead4}@media (width>=1900px){.fs-hero__title{font-size:min(12.5vw,280px)}}@media (width<=900px){.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:54%;min-height:660px}.fs-hero__art{width:145%}.fs-hero__description{max-width:450px;margin-top:22px}.fs-hero__bottom{bottom:4vh}}@media (width<=600px){body[data-servandoni-hero] .fs-head{padding:16px 20px!important}body[data-servandoni-hero] .fs-head .fs-logo{max-width:200px;letter-spacing:.12em!important;font-size:12px!important}.fs-hero{height:280svh;min-height:1600px}.fs-hero__stage{--hero-scene-y:51%;min-height:640px}.fs-hero__art{width:250%}.fs-hero__title{letter-spacing:-.025em;font-size:17.8vw;line-height:.91}.fs-hero__title>span{display:block}.fs-hero__title>span:first-child{margin-bottom:8px;font-size:.76em;font-style:italic}.fs-hero__description{max-width:290px;margin-top:20px;font-size:23px}.fs-hero__bottom{justify-content:flex-start;align-items:center;bottom:28px}.fs-hero__enter{letter-spacing:.1em;align-items:flex-start;padding:8px 0;font-size:12px}.fs-hero__enter svg{height:24px}.fs-hero__motion{padding:10px;font-size:13px}body[data-servandoni-hero] .fs-tour-intro{gap:40px!important;padding-top:60px!important}}@media (height<=560px) and (width>=601px){.fs-hero{min-height:720px}.fs-hero__stage{--hero-scene-y:51%;min-height:470px}.fs-hero__title{font-size:10vw}.fs-hero__description{margin-top:15px;font-size:24px}.fs-hero__bottom{bottom:12px}}@media (prefers-reduced-motion:reduce){.fs-hero{height:auto;min-height:0}.fs-hero__stage{position:relative}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__light{opacity:.3;animation:none!important}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__canvas{display:none}.fs-hero__copy{opacity:1!important;transform:translateY(-50%)!important}.fs-hero__art{transform:translate(-50%,-50%)!important}.fs-hero__enter svg{transition:none}}.fs-hero:not([data-initialized]){height:auto;min-height:0}.fs-hero:not([data-initialized]) .fs-hero__stage{position:relative}
+</style></head><body>
+<div class="g-guide" data-parcours="tour-de-la-folie" data-langue="fr" data-reessayer="Image indisponible — réessayer" style="--accent: #f2b33d; width: 100%; background: #070b18; color: #efe6cf; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.55; overflow-x: clip">
+<div class="g-col">
+<header class="g-tete"><a href="/">La Folie Servandoni</a><a href="#tour-tableaux">Tableaux</a></header>
+<main id="contenu">
+<figure class="g-plan">
+<div class="g-plan-fenetre"><div class="g-plan-cadre">
+<img src="/_astro/plan-parcours.D2FIIvEQ_ZMIrj6.webp" width="2592" height="2300" alt="Plan illustré du domaine : à gauche le parking et l’accueil, à droite le jardin clos de murs, le parcours tracé en orange et les douze tableaux numérotés de I à XII." loading="lazy" decoding="async">
+<svg viewBox="0 0 2592 2300" role="group" aria-label="Le plan">
+<text class="fs-mot" x="801" y="157" transform="rotate(-49.5 801 157)">Entrée</text>
+<text class="fs-mot" x="597" y="1340">Accueil</text>
+<text class="fs-park" x="296" y="1084" translate="no">PARKING</text>
+<text class="fs-rue" x="1096" y="120" transform="rotate(22.4 1096 120)" translate="no">Zeenstraat (79)</text>
+<text class="fs-rue" x="2318" y="1182" transform="rotate(20.6 2318 1182)" translate="no">Zeenstraat</text>
+<text class="fs-rue" x="2470" y="1396" transform="rotate(90 2470 1396)" translate="no">Zavelstraat</text>
+<text class="fs-rue" x="2464" y="1672" transform="rotate(60.5 2464 1672)" translate="no">Dorp</text>
+<text class="fs-rue" x="1520" y="2256" translate="no">Kleine Geeststraat</text>
+<text class="fs-rue" x="2342" y="2256" translate="no">Sint-Pancratiuskerk</text>
+<text class="fs-rue" x="78" y="1140" transform="rotate(81.7 78 1140)" translate="no">Normandylaan</text>
+<polygon class="fs-fl" points="1005,950 1005,888 1014,888 1000,860 986,888 996,888 996,950"></polygon>
+<polygon class="fs-fl" points="1234,470 1246,533 1237,534 1256,559 1264,529 1255,531 1243,468"></polygon>
+<polygon class="fs-fl" points="1823,894 1863,958 1855,963 1882,980 1879,948 1871,954 1830,889"></polygon>
+<polygon class="fs-fl" points="2308,1688 2290,1769 2281,1767 2289,1797 2308,1773 2299,1771 2316,1690"></polygon>
+<polygon class="fs-fl" points="1471,2086 1401,2047 1406,2038 1375,2037 1392,2063 1397,2055 1466,2094"></polygon>
+<polygon class="fs-fl" points="1086,1799 1136,1818 1133,1827 1164,1823 1142,1800 1139,1809 1089,1791"></polygon>
+<polygon class="fs-fl" points="1349,1294 1341,1246 1351,1245 1333,1219 1323,1249 1333,1247 1340,1296"></polygon>
+<polygon class="fs-fl" points="1092,1052 1092,1108 1082,1108 1096,1136 1110,1108 1101,1108 1101,1052"></polygon>
+<polygon class="fs-fl" points="1752,2132 1752,2095 1762,2095 1748,2067 1734,2095 1743,2095 1743,2132"></polygon>
+<a href="#tableau-temple" aria-label="I. Le temple de la Sagesse"><circle class="g-zone" cx="891" cy="1003" r="80"></circle></a>
+<circle class="g-rep g-rep-temple" cx="891" cy="1003" r="64"></circle>
+<a href="#tableau-etang" aria-label="II. L’étang miroir"><circle class="g-zone" cx="1156" cy="366" r="80"></circle></a>
+<circle class="g-rep g-rep-etang" cx="1156" cy="366" r="64"></circle>
+<a href="#tableau-facade-avant" aria-label="III. La façade avant de la Folie"><circle class="g-zone" cx="1733" cy="826" r="80"></circle></a>
+<circle class="g-rep g-rep-facade-avant" cx="1733" cy="826" r="64"></circle>
+<a href="#tableau-entree-d-honneur" aria-label="IV. L’entrée d’honneur"><circle class="g-zone" cx="2356" cy="1445" r="80"></circle></a>
+<circle class="g-rep g-rep-entree-d-honneur" cx="2356" cy="1445" r="64"></circle>
+<a href="#tableau-facade-arriere" aria-label="V. La façade arrière de la Folie"><circle class="g-zone" cx="1748" cy="1974" r="80"></circle></a>
+<circle class="g-rep g-rep-facade-arriere" cx="1748" cy="1974" r="64"></circle>
+<a href="#tableau-pavillon-d-amour" aria-label="VI. Le pavillon d’Amour"><circle class="g-zone" cx="860" cy="2142" r="80"></circle></a>
+<circle class="g-rep g-rep-pavillon-d-amour" cx="860" cy="2142" r="64"></circle>
+<a href="#tableau-roseraie" aria-label="VII. La roseraie"><circle class="g-zone" cx="1308" cy="1835" r="80"></circle></a>
+<circle class="g-rep g-rep-roseraie" cx="1308" cy="1835" r="64"></circle>
+<a href="#tableau-quatre-saisons" aria-label="VIII. Les Quatre Saisons"><circle class="g-zone" cx="1419" cy="1712" r="80"></circle></a>
+<circle class="g-rep g-rep-quatre-saisons" cx="1419" cy="1712" r="64"></circle>
+<a href="#tableau-gloriette" aria-label="IX. La gloriette de l’Impératrice"><circle class="g-zone" cx="1319" cy="1400" r="80"></circle></a>
+<circle class="g-rep g-rep-gloriette" cx="1319" cy="1400" r="64"></circle>
+<a href="#tableau-platanes" aria-label="X. Le couple de platanes"><circle class="g-zone" cx="1393" cy="1400" r="80"></circle></a>
+<circle class="g-rep g-rep-platanes" cx="1393" cy="1400" r="64"></circle>
+<a href="#tableau-orangerie" aria-label="XI. L’orangerie Louis XVI"><circle class="g-zone" cx="1326" cy="1108" r="80"></circle></a>
+<circle class="g-rep g-rep-orangerie" cx="1326" cy="1108" r="64"></circle>
+<a href="#tableau-serre" aria-label="XII. La serre ornementale"><circle class="g-zone" cx="1021" cy="1382" r="80"></circle></a>
+<circle class="g-rep g-rep-serre" cx="1021" cy="1382" r="64"></circle>
+</svg>
+</div></div>
+</figure>
+<section class="g-ecran g-ici" id="tour-depart">
+<div class="g-corps">
+<p class="g-sur">Le Tour, pas à pas</p>
+<h1>Le Tour de la Folie</h1>
+<p class="g-intro">Les allées balisées sont la salle. Le jardin est la scène. Les acteurs sont immobiles et éclairés. Le parcours du spectateur révèle pas à pas la mise en scène.</p>
+<ul class="g-faits">
+<li><strong>Douze tableaux</strong>, dans l’ordre, de I à XII, par les allées balisées.</li>
+<li><strong>Durée</strong>&nbsp;: environ une heure.</li>
+<li><strong>Départ</strong>&nbsp;: à l’Accueil, à côté du parking.</li>
+</ul>
+<details class="g-plus"><summary>Les usages de la maison</summary>
+<p>Un spectateur ne monte pas sur scène. Le théâtre paysager ne se découvre que depuis les allées balisées.</p>
+<p>Les plans d’eau ne sont pas clôturés&nbsp;: rester sur les allées balisées et tenir les enfants par la main.</p>
+<p>Les chiens ne sont pas invités sauf chiens d’assistance. Accessible en chaise roulante sur gravier, sauf la serre.</p>
+</details>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant g-commencer" href="#tableau-temple"><span>Commencer le Tour</span></a>
+<a class="g-suivant g-reprise g-reprendre" href="#tableau-temple" data-modele="Reprendre au tableau [n] — [nom]"><span></span></a>
+<a class="g-second g-reprise" href="#tableau-temple">Recommencer</a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-temple" data-etape="temple" data-n="I" data-nom="Le temple de la Sagesse">
+<div class="g-corps">
+<p class="g-sur">Tableau I sur XII</p>
+<h1>Le temple de la Sagesse</h1>
+<p class="g-sous">La folie d’être sage</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-01.ChFXJKZf_1YiKIq.webp" width="1536" height="1024" alt="Chromo : un temple rond à colonnes abritant une statue, sur une pelouse, devant un rideau d’arbres sombres." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Minerve, déesse de la sagesse et de l’intelligence</strong>, fut la première occupante de ce temple. Au siècle des Lumières, la raison devient l’un des grands espoirs de l’humanité&nbsp;; quelques décennies plus tard, la Révolution française ira jusqu’à personnifier la déesse Raison et lui consacrer des temples. Croire que la raison pouvait comprendre le monde et le rendre meilleur était déjà une belle folie.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Le temple compte sept colonnes</strong>, dont une, tronquée, sert de socle à la statue. Leur nombre évoque les sept piliers de la sagesse dont parle la Bible.</p>
+<p><strong>Venu d’une autre propriété</strong> de la famille du deuxième banquier, le temple a été démonté et remonté dans les années 1820. Il est le personnage principal du jardin anglais qui se superpose à la belle ordonnance des jardins à la française précédents.</p>
+<p><strong>Minerve a aujourd’hui disparu.</strong> Une Diane chasseresse a pris la place de la déesse de la sagesse, mais le temple conserve toute sa symbolique.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#vers-etang" aria-label="Suivant&nbsp;: II. L’étang miroir"><small>Suivant</small><span>II. L’étang miroir</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-vers" id="vers-etang" data-etape="etang">
+<div class="g-corps">
+<p class="g-sur">Rejoindre le tableau II</p>
+<h1>L’étang miroir</h1>
+<p class="g-consigne">Suivez les allées balisées jusqu’au tableau II.</p>
+<p class="g-note">Le tableau II est entouré sur le plan.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tableau-temple">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-etang"><span>Je suis arrivé — découvrir ce tableau</span></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-etang" data-etape="etang" data-n="II" data-nom="L’étang miroir">
+<div class="g-corps">
+<p class="g-sur">Tableau II sur XII</p>
+<h1>L’étang miroir</h1>
+<p class="g-sous">Le miroir de la folie</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-02.P_Ild2oR_Z1I0UFh.webp" width="1536" height="1024" alt="Chromo : l’orangerie éclairée au fond d’un étang qui la reflète, encadrée de feuillages." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Devant l’orangerie,</strong> le jardin se dédouble dans l’eau et le ciel se retrouve sous les pieds. Croire un instant à ce monde dédoublé&nbsp;: c’est la folie du miroir. Un rêve de banquier, trop content de compter deux bâtiments là où il n’y en a qu’un&nbsp;!</p>
+<p><strong>À cet emplacement, la carte de Ferraris</strong> montre encore, dans les années 1770, un jardin à la française parcouru de nombreuses allées. À l’époque du deuxième banquier et de sa famille (1791-1869), les deux allées qui le bordent sont conservées, tandis que le dessin intérieur se simplifie&nbsp;: un étang rectangulaire, une grande pelouse et des alignements de tilleuls taillés remplacent les anciens tracés. Ici, la géométrie demeure, dans un esprit Louis XVI plus sobre.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<figure class="g-illustration"><img src="/_astro/reflet-chateau.PBaEDwFA_Z20Fd6a.webp" width="2000" height="1078" alt="La Folie se reflète dans l’eau, à l’envers, entre les feuillages" loading="lazy" decoding="async"><figcaption>Photographie&nbsp;: Mireille Roobaert</figcaption></figure>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-temple">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#vers-facade-avant" aria-label="Suivant&nbsp;: III. La façade avant de la Folie"><small>Suivant</small><span>III. La façade avant de la Folie</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-vers" id="vers-facade-avant" data-etape="facade-avant">
+<div class="g-corps">
+<p class="g-sur">Rejoindre le tableau III</p>
+<h1>La façade avant de la Folie</h1>
+<p class="g-consigne">Suivez les allées balisées jusqu’au tableau III.</p>
+<p class="g-note">Le tableau III est entouré sur le plan.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tableau-etang">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-facade-avant"><span>Je suis arrivé — découvrir ce tableau</span></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-facade-avant" data-etape="facade-avant" data-n="III" data-nom="La façade avant de la Folie">
+<div class="g-corps">
+<p class="g-sur">Tableau III sur XII</p>
+<h1>La façade avant de la Folie</h1>
+<p class="g-sous">La folie vue de face</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-03.CDVOMgm0_2ok18v.webp" width="1536" height="1024" alt="Chromo : le château illuminé derrière sa terrasse à statues et palmiers en caisses, au-dessus du plan d’eau à nénuphars." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Ce château de style Louis XV</strong> conçu par Servandoni possède son grain de folie&nbsp;: il joue avec la perception de ses propres dimensions.</p>
+<p><strong>Construit en 1762</strong> pour le premier banquier, il se présente au milieu d’un plan d’eau dont le dessin est, à lui seul, une mise en scène. Le plan d’eau paraît rectangulaire&nbsp;; c’est en réalité un long trapèze qui, d’un bout à l’autre, perd deux cinquièmes de sa largeur — et personne ne le voit&nbsp;!</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>De ce côté-ci, les rives convergent</strong> vers le château et le font apparaître un peu plus loin et un peu plus grand.</p>
+<p><strong>Servandoni créait des perspectives</strong> pour des décors éphémères. Ici, il les a gravées dans la maçonnerie du plan d’eau.</p>
+<p><strong>Longtemps défensive,</strong> dans les douves des châteaux forts, puis décorative, l’eau devient ici un instrument de mise en scène&nbsp;: une composition sans équivalent connu.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-etang">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#vers-entree-d-honneur" aria-label="Suivant&nbsp;: IV. L’entrée d’honneur"><small>Suivant</small><span>IV. L’entrée d’honneur</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-vers" id="vers-entree-d-honneur" data-etape="entree-d-honneur">
+<div class="g-corps">
+<p class="g-sur">Rejoindre le tableau IV</p>
+<h1>L’entrée d’honneur</h1>
+<p class="g-consigne">Suivez les allées balisées jusqu’au tableau IV.</p>
+<p class="g-note">Le tableau IV est entouré sur le plan.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tableau-facade-avant">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-entree-d-honneur"><span>Je suis arrivé — découvrir ce tableau</span></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-entree-d-honneur" data-etape="entree-d-honneur" data-n="IV" data-nom="L’entrée d’honneur">
+<div class="g-corps">
+<p class="g-sur">Tableau IV sur XII</p>
+<h1>L’entrée d’honneur</h1>
+<p class="g-sous">La folie des grandeurs</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-04.DJUfQjQ9_1h8Tvu.webp" width="1024" height="1536" alt="Chromo : le porche à horloge et drapeau belge des dépendances, palmiers en caisses, vasque au premier plan, vu entre des feuillages." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>S’offrir une grande entrée</strong> pour un joli petit château de plaisance&nbsp;: voilà encore une folie de banquier&nbsp;!</p>
+<p><strong>Au début du XXe siècle,</strong> le troisième banquier fait reconstruire les dépendances sur le modèle d’une aile du palais d’Egmont réalisée par Servandoni à Bruxelles. Le porche, récupéré de la démolition d’un bâtiment de 1761, prend place dans l’axe principal du domaine. Une double entrée en Y, fermée par deux grilles du XVIIIe siècle rapportées d’autres propriétés, complète cette mise en scène de l’arrivée.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Tout paraît appartenir au XVIIIe siècle</strong>&nbsp;; pourtant, une grande partie de ce décor a été recomposée bien plus tard.</p>
+<p><strong>La folie des grandeurs</strong> du troisième banquier fut de vouloir une entrée de grand seigneur — tout en restant à la mesure, ou plutôt à la démesure, de la Folie…</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-facade-avant">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#vers-facade-arriere" aria-label="Suivant&nbsp;: V. La façade arrière de la Folie"><small>Suivant</small><span>V. La façade arrière de la Folie</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-vers" id="vers-facade-arriere" data-etape="facade-arriere">
+<div class="g-corps">
+<p class="g-sur">Rejoindre le tableau V</p>
+<h1>La façade arrière de la Folie</h1>
+<p class="g-consigne">Suivez les allées balisées jusqu’au tableau V.</p>
+<p class="g-note">Le tableau V est entouré sur le plan.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tableau-entree-d-honneur">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-facade-arriere"><span>Je suis arrivé — découvrir ce tableau</span></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-facade-arriere" data-etape="facade-arriere" data-n="V" data-nom="La façade arrière de la Folie">
+<div class="g-corps">
+<p class="g-sur">Tableau V sur XII</p>
+<h1>La façade arrière de la Folie</h1>
+<p class="g-sous">L’envers de la folie</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-05.CNoBZ1NX_Z1XC6fx.webp" width="1536" height="1024" alt="Chromo : depuis un pont à rampes de fer, le château éclairé au loin au-delà du plan d’eau, entre deux masses d’arbres." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Après le côté face,</strong> voici le côté pile&nbsp;: l’envers de la Folie, vu du petit côté du long bassin trapézoïdal. Le château n’a pas changé de proportions, mais il semble ici plus proche et moins grand. Les rives du bassin, qui convergeaient vers lui depuis la façade avant, divergent désormais.</p>
+<p><strong>Voilà bien une folie de scénographe&nbsp;:</strong> Servandoni donne deux apparences à une même demeure en faisant tourner le spectateur autour d’elle. Il a dessiné dans l’eau une perspective de théâtre et il a posé le château au milieu. On ne connaît, nulle part au monde, d’autre château mis en scène de cette manière.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Son petit air penché</strong>, en revanche, n’est pas une illusion d’optique. Le château s’est tassé d’un demi-mètre à droite pendant son premier siècle, par pure jalousie de la tour de Pise.</p>
+<p><strong>Et l’intérieur&nbsp;?</strong> Vu de l’extérieur, le château est l’un des grands acteurs du théâtre paysager de la Folie. Son intérieur appartient à un autre récit, celui de la vie privée, de la vie quotidienne. Ce qui faisait la fierté du propriétaire, et ce qu’il aimait montrer, c’était son théâtre paysager.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-entree-d-honneur">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#vers-pavillon-d-amour" aria-label="Suivant&nbsp;: VI. Le pavillon d’Amour"><small>Suivant</small><span>VI. Le pavillon d’Amour</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-vers" id="vers-pavillon-d-amour" data-etape="pavillon-d-amour">
+<div class="g-corps">
+<p class="g-sur">Rejoindre le tableau VI</p>
+<h1>Le pavillon d’Amour</h1>
+<p class="g-consigne">Suivez les allées balisées jusqu’au tableau VI.</p>
+<p class="g-note">Le tableau VI est entouré sur le plan.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tableau-facade-arriere">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-pavillon-d-amour"><span>Je suis arrivé — découvrir ce tableau</span></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-pavillon-d-amour" data-etape="pavillon-d-amour" data-n="VI" data-nom="Le pavillon d’Amour">
+<div class="g-corps">
+<p class="g-sur">Tableau VI sur XII</p>
+<h1>Le pavillon d’Amour</h1>
+<p class="g-sous">La folie d’aimer</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-06.D13f9IXG_Z16a5ch.webp" width="1024" height="1536" alt="Chromo : une tour octogonale à frise sculptée et fenêtres allumées, à demi cachée dans un feuillage dense." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Le pavillon d’Amour</strong> prolonge l’imaginaire du siècle galant, le siècle de toutes les folies&nbsp;: rendez-vous secrets et plaisirs à l’abri des regards.</p>
+<p><strong>À l’endroit le plus retiré du domaine</strong>, le pavillon d’Amour se cache au cœur d’un romantique jardin anglais. Son plan octogonal s’inspire de la tour des Vents d’Athènes. Sa frise représente les vents sous les traits de personnages ailés&nbsp;; au-dessus de la porte, Borée, dieu du vent du nord, souffle dans sa conque.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Construit au début du XIXe siècle</strong> à l’époque du deuxième banquier et de sa famille, le pavillon surmonte une profonde cave voûtée, une ancienne glacière.</p>
+<p><strong>Le feu de l’amour au-dessus</strong>, la glace en dessous&nbsp;: chacun interprétera cette rencontre selon son humeur et son tempérament…</p>
+<figure class="g-illustration"><img src="/_astro/pavillon-neige.CqQRrAvi_Z193Con.webp" width="1400" height="2122" alt="Le pavillon d’Amour derrière les arbres, sous la neige, au bout d’une allée" loading="lazy" decoding="async"><figcaption>Photographie&nbsp;: Ambroise de Selliers</figcaption></figure>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-facade-arriere">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-roseraie" aria-label="Suivant&nbsp;: VII. La roseraie"><small>Suivant</small><span>VII. La roseraie</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-roseraie" data-etape="roseraie" data-n="VII" data-nom="La roseraie">
+<div class="g-corps">
+<p class="g-sur">Tableau VII sur XII</p>
+<h1>La roseraie</h1>
+<p class="g-sous">La folie des roses</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-07.DuTjFHyO_2qer8J.webp" width="1536" height="1024" alt="Chromo : une allée de gravier entre des parterres de roses bordés de buis, des arceaux de roses, la gloriette au fond." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Au XIXe siècle, les roses venues de Chine</strong> permettent aux rosiéristes de créer des variétés remontantes, capables de refleurir au cours de la belle saison. Les paysagistes en sont fous&nbsp;: ils multiplient les roseraies et nombreux sont les heureux propriétaires de jardins qui succombent à leur tour à la folie des roses — comme la Hollande voisine avait succombé, deux siècles plus tôt, à celle de la tulipe.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>À Sterrebeek, le troisième banquier aménage la roseraie</strong> au tout début du XXe siècle. Ses parterres de roses bordés de buis reprennent la structure de l’ancien jardin à la française autour de la gloriette de l’Impératrice.</p>
+<p><strong>En hiver</strong>, le dessin des parterres demeure&nbsp;; le chromo en imagine la floraison.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-pavillon-d-amour">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-quatre-saisons" aria-label="Suivant&nbsp;: VIII. Les Quatre Saisons"><small>Suivant</small><span>VIII. Les Quatre Saisons</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-quatre-saisons" data-etape="quatre-saisons" data-n="VIII" data-nom="Les Quatre Saisons">
+<div class="g-corps">
+<p class="g-sur">Tableau VIII sur XII</p>
+<h1>Les Quatre Saisons</h1>
+<p class="g-sous">Le temps des folies</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-08.Y5t5CfF8_1FgBpU.webp" width="1024" height="1536" alt="Chromo : une statue féminine drapée sur son piédestal, se détachant sur une niche de feuillage sombre." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Les saisons passent</strong>, les modes changent, les demeures disparaissent. Les folies, elles aussi, ont leur temps. Ces quatre statues sont des rescapées d’une autre folie&nbsp;: un château de plaisance à Paris, démoli au début du XXe siècle, victime d’un lotissement. Elles ornent ensuite un grand hôtel particulier de Bruxelles, démoli à son tour en 1960, victime de la «&nbsp;bruxellisation&nbsp;», cette transformation de la ville qui sacrifia tant d’édifices anciens à la modernisation. Elles trouvent alors refuge à Sterrebeek, dans le domaine que le quatrième banquier vient de faire classer.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>À la folie de démolir</strong> répond ici celle de recueillir et de conserver. Séparées de deux jardins disparus, les Quatre Saisons trouvent à la Folie Servandoni une troisième scène, où poursuivre leur ronde.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-roseraie">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-gloriette" aria-label="Suivant&nbsp;: IX. La gloriette de l’Impératrice"><small>Suivant</small><span>IX. La gloriette de l’Impératrice</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-gloriette" data-etape="gloriette" data-n="IX" data-nom="La gloriette de l’Impératrice">
+<div class="g-corps">
+<p class="g-sur">Tableau IX sur XII</p>
+<h1>La gloriette de l’Impératrice</h1>
+<p class="g-sous">La folie du pouvoir</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-09.DZENTDu9_ZkMnHu.webp" width="1051" height="1497" alt="Chromo : la gloriette éclairée, son escalier à rampes de fer, un banc en forme de cygne, sous un ciel à nuages." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Conçue en 1762 par Servandoni</strong> pour le premier banquier, la gloriette occupe la croisée des deux grands axes du jardin&nbsp;: le château commande une scène&nbsp;; la gloriette commande la composition.</p>
+<p><strong>À l’intérieur, quatre médaillons</strong> réunissent les figures du pouvoir de l’époque. Marie-Thérèse, archiduchesse d’Autriche, est la souveraine des provinces des Pays-Bas en qualité de duchesse de Brabant, de Limbourg, de Luxembourg et de Gueldre&nbsp;; de marquise du Saint-Empire, donc d’Anvers&nbsp;; de comtesse de Flandre, de Hainaut et de Namur&nbsp;; et même de dame de Malines.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Elle porte le titre d’impératrice</strong> en sa qualité d’épouse de François I<sup>er</sup>, empereur du Saint-Empire. Elle est la mère de Marie-Antoinette, future épouse de Louis XVI, tous deux guillotinés en 1793.</p>
+<p><strong>Charles de Lorraine</strong>, frère de l’empereur, est gouverneur des Pays-Bas autrichiens, à Bruxelles, au nom de Marie-Thérèse&nbsp;; le quatrième médaillon représente son épouse, Marie-Anne d’Autriche, sœur de la souveraine. Deux sœurs ont épousé deux frères.</p>
+<figure>
+<img src="/_astro/chromo-09-medaillon.CS09_X7y_Z1FnvPk.webp" width="1448" height="1086" alt="Chromo : le médaillon de l’impératrice Marie-Thérèse, entre deux fenêtres ouvertes sur la nuit." loading="lazy" decoding="async">
+<figcaption>Chromo du médaillon de l’impératrice Marie-Thérèse dans la gloriette.</figcaption>
+</figure>
+<p><strong>Dans la demeure d’un grand bourgeois</strong>, Servandoni place ainsi au cœur du jardin tout l’ordre monarchique de son temps. Mais le siècle des Lumières allait bientôt ébranler ce bel ordre établi.</p>
+<p><strong>Le pouvoir aime se placer au centre du monde</strong>. Ici, il est au centre de la Folie.</p>
+<figure class="g-illustration"><img src="/_astro/gloriette-nuit-trois-quarts.uJ_9tPlI_1YxfhU.webp" width="896" height="967" alt="La gloriette de l’Impératrice, la nuit, vue de trois quarts : une fenêtre éclairée entre les feuillages, l’escalier dans la lumière" loading="lazy" decoding="async"><figcaption>Photographie&nbsp;: Mireille Roobaert</figcaption></figure>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-quatre-saisons">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-platanes" aria-label="Suivant&nbsp;: X. Le couple de platanes"><small>Suivant</small><span>X. Le couple de platanes</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-platanes" data-etape="platanes" data-n="X" data-nom="Le couple de platanes">
+<div class="g-corps">
+<p class="g-sur">Tableau X sur XII</p>
+<h1>Le couple de platanes</h1>
+<p class="g-sous">La folie des géants</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-10.C5l238hp_ZuCC6c.webp" width="1536" height="1024" alt="Chromo : deux platanes géants encadrent une allée qui mène vers le château et les dépendances éclairés." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Il faut du temps pour devenir un géant.</strong> Ici, la folie des grandeurs appartient aux arbres.</p>
+<p><strong>Survivants</strong> d’un ancien alignement du jardin du premier banquier au XVIIIe siècle, simples figurants devenus acteurs, ils déploient aujourd’hui leurs branches immenses, qui se rejoignent et s’enlacent au-dessus de l’allée.</p>
+<p><strong>Ils encadrent l’axe principal</strong> du jardin et laissent entrevoir, derrière eux, les façades du château et des dépendances. Le jardin les avait voulus petits, réguliers et alignés. Le temps en a fait des géants.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<figure>
+<img src="/_astro/gravure-10-alignements.C_hMB6Ql_ZVDRPh.webp" width="1164" height="905" alt="Gravure ancienne : le château, une île à pavillon rond et des alignements d’arbres." loading="lazy" decoding="async">
+<figcaption>Alignements d’arbres figurant sur une gravure datant de l’époque de la famille du deuxième banquier (1813-1869).</figcaption>
+</figure>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-gloriette">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-orangerie" aria-label="Suivant&nbsp;: XI. L’orangerie Louis XVI"><small>Suivant</small><span>XI. L’orangerie Louis XVI</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-orangerie" data-etape="orangerie" data-n="XI" data-nom="L’orangerie Louis XVI">
+<div class="g-corps">
+<p class="g-sur">Tableau XI sur XII</p>
+<h1>L’orangerie Louis XVI</h1>
+<p class="g-sous">La folie exotique</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-11.BJMzJkub_5EAe0.webp" width="1536" height="1024" alt="Chromo : l’orangerie aux hautes fenêtres cintrées éclairées, un groupe sculpté au centre, des parterres." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Au siècle des Lumières</strong>, faire vivre sous le ciel du Nord des orangers, des palmiers et d’autres plantes venues de pays lointains était un luxe, un défi horticole et une manière d’introduire un peu d’ailleurs dans son jardin. L’exotisme devint lui aussi une folie.</p>
+<p><strong>Construite avant 1821,</strong> à l’époque du deuxième banquier et de sa famille (1791-1869), l’orangerie adopte un style Louis XVI, plus sobre que celui du château et de la gloriette. Elle participe à la simplification de cette partie de l’ancien jardin à la française.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>Aujourd’hui encore,</strong> elle abrite pendant l’hiver les palmiers et les autres plantes d’orangerie. Aux beaux jours, pots et caisses retrouvent leur place dans l’entrée et la cour d’honneur&nbsp;: la folie exotique reprend possession du jardin.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-platanes">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tableau-serre" aria-label="Suivant&nbsp;: XII. La serre ornementale"><small>Suivant</small><span>XII. La serre ornementale</span><b aria-hidden="true">→</b></a>
+</p>
+</section>
+<section class="g-ecran g-etape" id="tableau-serre" data-etape="serre" data-n="XII" data-nom="La serre ornementale">
+<div class="g-corps">
+<p class="g-sur">Tableau XII sur XII</p>
+<h1>La serre ornementale</h1>
+<p class="g-sous">La folie tropicale</p>
+<div class="g-duo">
+<figure class="g-image"><img src="/_astro/chromo-12.BeMLFW9X_2uVTgR.webp" width="1536" height="1024" alt="Chromo : une grande serre vitrée éclairée au bout d’une allée, entre fleurs et légumes du potager." loading="lazy" decoding="async"><figcaption>Chromo du programme</figcaption></figure>
+<div class="g-texte">
+<p><strong>Faire pousser les tropiques dans le Brabant</strong>&nbsp;: une nouvelle folie. À une époque où découvrir des plantes tropicales dans leur milieu naturel exigeait de longs voyages, la serre permettait de faire venir ce monde lointain jusque dans son jardin.</p>
+<p><strong>Aménagée au tout début du XXe siècle</strong> par le troisième banquier, elle possède une ossature en pitchpin, un bois venu d’Amérique, remarquable pour sa durabilité. L’exotisme se retrouve jusque dans la charpente de ce jardin sous verre.</p>
+<details class="g-plus"><summary>En savoir plus</summary>
+<p><strong>La lumière, l’effet de serre et le chauffage</strong> y créent un microclimat où poussent en pleine terre des plantes qui ne supporteraient pas l’hiver. À la différence de l’orangerie, qui abrite les plantes en pots pendant la mauvaise saison, la serre accueille un jardin permanent, destiné à étonner et à réjouir les yeux.</p>
+</details>
+</div>
+</div>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tableau-orangerie">Relire le tableau précédent</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="#tour-fin"><span>Terminer le Tour</span></a>
+</p>
+</section>
+<section class="g-ecran" id="tour-tableaux">
+<div class="g-corps">
+<p class="g-sur">Le Tour de la Folie</p>
+<h1>Les douze tableaux</h1>
+<p>Touchez le tableau devant lequel vous vous trouvez.</p>
+<ol class="g-liste">
+<li><a href="#tableau-temple" data-vers="temple" data-marque="dernier tableau ouvert"><b>I</b><span>Le temple de la Sagesse<em>La folie d’être sage</em></span></a></li>
+<li><a href="#tableau-etang" data-vers="etang" data-marque="dernier tableau ouvert"><b>II</b><span>L’étang miroir<em>Le miroir de la folie</em></span></a></li>
+<li><a href="#tableau-facade-avant" data-vers="facade-avant" data-marque="dernier tableau ouvert"><b>III</b><span>La façade avant de la Folie<em>La folie vue de face</em></span></a></li>
+<li><a href="#tableau-entree-d-honneur" data-vers="entree-d-honneur" data-marque="dernier tableau ouvert"><b>IV</b><span>L’entrée d’honneur<em>La folie des grandeurs</em></span></a></li>
+<li><a href="#tableau-facade-arriere" data-vers="facade-arriere" data-marque="dernier tableau ouvert"><b>V</b><span>La façade arrière de la Folie<em>L’envers de la folie</em></span></a></li>
+<li><a href="#tableau-pavillon-d-amour" data-vers="pavillon-d-amour" data-marque="dernier tableau ouvert"><b>VI</b><span>Le pavillon d’Amour<em>La folie d’aimer</em></span></a></li>
+<li><a href="#tableau-roseraie" data-vers="roseraie" data-marque="dernier tableau ouvert"><b>VII</b><span>La roseraie<em>La folie des roses</em></span></a></li>
+<li><a href="#tableau-quatre-saisons" data-vers="quatre-saisons" data-marque="dernier tableau ouvert"><b>VIII</b><span>Les Quatre Saisons<em>Le temps des folies</em></span></a></li>
+<li><a href="#tableau-gloriette" data-vers="gloriette" data-marque="dernier tableau ouvert"><b>IX</b><span>La gloriette de l’Impératrice<em>La folie du pouvoir</em></span></a></li>
+<li><a href="#tableau-platanes" data-vers="platanes" data-marque="dernier tableau ouvert"><b>X</b><span>Le couple de platanes<em>La folie des géants</em></span></a></li>
+<li><a href="#tableau-orangerie" data-vers="orangerie" data-marque="dernier tableau ouvert"><b>XI</b><span>L’orangerie Louis XVI<em>La folie exotique</em></span></a></li>
+<li><a href="#tableau-serre" data-vers="serre" data-marque="dernier tableau ouvert"><b>XII</b><span>La serre ornementale<em>La folie tropicale</em></span></a></li>
+</ol>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-plan">Voir le plan</a>
+<a href="#tour-depart">Revenir au départ</a>
+</nav>
+</div>
+</section>
+<section class="g-ecran" id="tour-plan">
+<div class="g-corps">
+<p class="g-sur">Le Tour de la Folie</p>
+<h1>Le plan</h1>
+<p>Faites glisser le plan, puis touchez un numéro pour ouvrir son tableau.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-depart">Revenir au départ</a>
+</nav>
+</div>
+</section>
+<section class="g-ecran" id="tour-fin">
+<div class="g-corps">
+<p class="g-sur">Le Tour de la Folie</p>
+<h1>Fin du Tour</h1>
+<p class="g-intro">Merci d’avoir parcouru le théâtre paysager de la Folie Servandoni.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Revoir les douze tableaux</a>
+</nav>
+</div>
+<p class="g-bas">
+<a class="g-suivant" href="/"><span>Revenir au site</span></a>
+</p>
+</section>
+<section class="g-ecran" id="tour-introuvable">
+<div class="g-corps">
+<p class="g-sur">Le Tour de la Folie</p>
+<h1>Ce tableau est introuvable</h1>
+<p>L’adresse ouverte ne correspond à aucun tableau du Tour.</p>
+<nav class="g-aides" aria-label="Aides">
+<a href="#tour-tableaux">Voir les douze tableaux</a>
+<a href="#tour-depart">Revenir au départ</a>
+</nav>
+</div>
+</section>
+</main>
+</div>
+<aside class="g-ordi">
+<h2>À suivre sur place, sur un téléphone</h2>
+<p>Cette page s’ouvre telle quelle dans le navigateur du téléphone. À l’Accueil, un code QR y mène.</p>
+<div class="g-qr"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41"><path stroke="#000" d="M4 4.5h7m3 0h3m1 0h7m1 0h2m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h2m2 0h1m3 0h3m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m1 0h1m2 0h5m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m1 0h2m2 0h1m2 0h1m1 0h1m-22 1h3m1 0h2m8 0h5m1 0h1m8 0h2m-31 1h2m1 0h1m3 0h3m4 0h1m2 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h4m2 0h1m2 0h7m1 0h2m-32 1h3m4 0h1m1 0h1m3 0h1m1 0h1m1 0h3m6 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h4m3 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h2m-29 1h2m4 0h2m1 0h2m1 0h1m3 0h2m1 0h1m3 0h2m1 0h1m2 0h2m-32 1h2m4 0h2m3 0h3m1 0h1m1 0h4m3 0h1m1 0h2m1 0h2m-31 1h4m4 0h3m1 0h3m2 0h1m1 0h4m1 0h3m1 0h3m-30 1h1m2 0h3m1 0h2m1 0h1m2 0h1m1 0h1m2 0h5m1 0h2m1 0h3m-29 1h1m1 0h2m4 0h2m1 0h1m3 0h2m1 0h2m1 0h4m1 0h2m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h4m2 0h2m1 0h1m2 0h2m1 0h2m-30 1h3m5 0h1m2 0h2m2 0h1m1 0h1m2 0h3m3 0h1m-29 1h4m2 0h1m1 0h4m1 0h3m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-33 1h3m2 0h1m4 0h3m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m2 0h1m-31 1h2m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1m1 0h1m1 0h2m4 0h2m-32 1h3m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h4m3 0h1m-33 1h1m2 0h1m1 0h5m1 0h2m1 0h5m3 0h1m1 0h5m3 0h1m-25 1h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h3m3 0h2m-30 1h7m2 0h1m2 0h2m3 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m4 0h8m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h6m2 0h1m1 0h1m1 0h3m2 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h2m2 0h2m1 0h1m-30 1h1m5 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h2m1 0h2m3 0h1m-33 1h7m8 0h5m1 0h1m1 0h1m4 0h3"/></svg></div>
+</aside>
+</div>
+<script>// Le Tour, pas à pas : la mémoire du téléphone. Sans ce script le guide se parcourt tout de même
+// (chaque écran s'affiche par son adresse) ; il ajoute la reprise du Tour, l'écran « introuvable »
+// pour une adresse inconnue, l'arrêt du son quand on change d'écran et « réessayer » pour une image.
+// Il retient l'identifiant de l'étape, pas son numéro : l'ordre du parcours peut changer.
+// Retenir l'étape n'est pas garder les contenus : rien ici ne rend le guide lisible hors connexion.
+(function () {
+  var racine = document.querySelector('.g-guide');
+  if (!racine) return;
+  var CLE = 'folie-servandoni.tour';
+  function lire() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CLE));
+      return v && v.parcours === racine.dataset.parcours ? v : null;
+    } catch (e) { return null; } // mémoire indisponible ou illisible : le guide marche sans elle
+  }
+  function ecrire(etape, etat) {
+    try {
+      localStorage.setItem(CLE, JSON.stringify({ parcours: racine.dataset.parcours, etape: etape, langue: racine.dataset.langue, etat: etat }));
+    } catch (e) {}
+  }
+  function fiche(id) { // la fiche de l'étape retenue, si elle existe encore dans le parcours
+    return [].filter.call(racine.querySelectorAll('.g-etape'), function (s) { return s.dataset.etape === id; })[0] || null;
+  }
+  function reprise() {
+    var v = lire(), f = v && v.etat === 'en-cours' ? fiche(v.etape) : null, a = racine.querySelector('.g-reprendre');
+    racine.classList.toggle('g-en-cours', !!f);
+    if (f) {
+      a.href = '#' + f.id;
+      a.querySelector('span').textContent = a.dataset.modele.replace('[n]', f.dataset.n).replace('[nom]', f.dataset.nom);
+    }
+    [].forEach.call(racine.querySelectorAll('.g-liste a'), function (l) {
+      if (v && l.dataset.vers === v.etape) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
+    });
+  }
+  function suivre() {
+    var h = location.hash.slice(1), cible;
+    try { h = decodeURIComponent(h); } catch (e) {}
+    cible = h ? document.getElementById(h) : null;
+    [].forEach.call(racine.querySelectorAll('audio,video'), function (m) { m.pause(); });
+    if (h && !cible) { location.replace('#tour-introuvable'); return; }
+    // Ouvrir une fiche, ou l'écran qui y mène, c'est vouloir continuer : on retient cette étape.
+    if (cible && cible.dataset.etape) ecrire(cible.dataset.etape, 'en-cours');
+    else if (h === 'tour-fin') { var v = lire(); ecrire(v ? v.etape : null, 'termine'); }
+    reprise();
+  }
+  [].forEach.call(racine.querySelectorAll('.g-image img,.g-illustration img'), function (img) {
+    img.addEventListener('error', function () {
+      var f = img.parentNode;
+      if (f.querySelector('.g-reessayer')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'g-reessayer'; b.textContent = racine.dataset.reessayer;
+      b.onclick = function () { f.removeChild(b); img.src = img.src; };
+      f.appendChild(b);
+    });
+  });
+  addEventListener('hashchange', suivre);
+  suivre();
+})();
+</script></body></html>
