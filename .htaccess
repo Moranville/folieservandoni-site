@@ -9,6 +9,9 @@ RedirectMatch 404 ^/\.git
 # Le serveur ne connaît pas le type des polices : sans ces lignes, il les envoie sans étiquette.
 AddType font/woff2 .woff2
 AddType font/woff .woff
+AddType image/svg+xml .svg
+AddType image/vnd.microsoft.icon .ico
+AddType application/manifest+json .webmanifest
 
 # Les fichiers de _astro portent une empreinte dans leur nom : ils ne changent jamais, le
 # navigateur peut les garder un an (le serveur ne proposait que quinze minutes).

@@ -56,10 +56,15 @@ function lire(array $recu): ?array
     return $m;
 }
 
+// La page Réservation de chaque langue : le formulaire traduit envoie la sienne (champ caché « retour »).
+const RETOURS = ['', 'nl/', 'en/', 'zh/', 'ja/', 'ko/'];
+
 // Renvoie le navigateur vers la page Réservation (303 : recharger la page ne renvoie pas le formulaire).
 function vers(string $ancre): void
 {
-    header('Location: /reservation/' . $ancre, true, 303);
+    $retour = $_POST['retour'] ?? '';
+    $retour = is_string($retour) && in_array($retour, RETOURS, true) ? $retour : '';
+    header('Location: /' . $retour . 'reservation/' . $ancre, true, 303);
     exit;
 }
 
