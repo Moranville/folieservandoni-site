@@ -29,8 +29,28 @@ strong{font-weight:600}
 .fs-langue li>*{display:flex;align-items:center;min-height:44px}
 .fs-langue [aria-current]{color:#9a9482}
 .fs-menu .fs-langue ul{position:static;border:0;padding:0 0 0 18px}
+/* Les douze tableaux dessinent une horloge : seul le sujet des médaillons est recadré. */
+.fs-clock{flex:1 1 440px;min-width:0;max-width:660px;margin-inline:auto;position:relative;isolation:isolate}
+.fs-clock__items{position:relative;aspect-ratio:1;margin:0;padding:0;list-style:none}
+.fs-clock__item{display:contents}
+.fs-clock__button{position:absolute;left:var(--x);top:var(--y);width:17.5%;min-width:44px;aspect-ratio:1;transform:translate(-50%,-50%);box-sizing:border-box;padding:4px;border:1px solid #e9cf9a80;border-radius:50%;background:#070b18;color:#efe6cf;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2;box-shadow:0 5px 22px #0005;transition:border-color 180ms ease,box-shadow 180ms ease}
+.fs-clock__crop{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
+.fs-clock__crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop);transform:scale(var(--zoom));transform-origin:var(--crop);pointer-events:none}
+.fs-clock__button:focus-visible{outline:2px solid #efe6cf;outline-offset:5px}
+.fs-clock__item[data-active] .fs-clock__button{border-color:#f2b33d;box-shadow:0 0 0 2px #f2b33d40,0 6px 26px #0007}
+.fs-clock .fs-clock__preview{position:absolute;inset:23% 24%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;visibility:hidden;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 180ms ease,transform 220ms ease,visibility 0s linear 220ms;z-index:1}
+.fs-clock__preview img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100% - 3.5rem);min-height:0;object-fit:contain;box-shadow:0 10px 32px #0005}
+.fs-clock__preview figcaption{width:100%;min-width:0;text-align:center;text-wrap:balance;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(16px,1.5vw,23px);line-height:1.15;color:#efe6cf}
+.fs-clock__item[data-active] .fs-clock__preview,.fs-clock:not([data-clock-ready]) .fs-clock__item:focus-within .fs-clock__preview{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.fs-clock__status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.fs-home-photos{display:grid;grid-template-columns:.8fr 1.45fr .9fr;align-items:end;gap:clamp(24px,3vw,48px);max-width:1280px;margin-inline:auto}
+.fs-home-photos figure{min-width:0;margin:0}
+.fs-home-photos img{display:block;width:100%;height:auto}
+@media(hover:hover){.fs-clock__button:hover{border-color:#f2b33d;box-shadow:0 0 0 2px #f2b33d40,0 6px 26px #0007}.fs-clock:not([data-clock-ready]):not(:focus-within) .fs-clock__item:hover .fs-clock__preview{visibility:visible;opacity:1;transform:none;transition-delay:0s}}
+@media(max-width:700px){.fs-clock__button{padding:2px}.fs-clock__preview figcaption{font-size:clamp(16px,3.8vw,22px)}.fs-clock .fs-clock__preview{gap:8px}.fs-home-photos{grid-template-columns:1fr;justify-items:center;gap:32px}.fs-home-photos figure{width:100%;max-width:540px}.fs-home-photos figure:first-child{max-width:340px}.fs-home-photos figure:last-child{max-width:380px}}
+@media(prefers-reduced-motion:reduce){.fs-clock__button,.fs-clock .fs-clock__preview{transition:none;transform:none}.fs-clock__button{transform:translate(-50%,-50%)}}
 </style>
-<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}@font-face{font-family:Servandoni Initiale;src:url(/identite/griffon-v2/servandoni-initiale-v2.woff2)format("woff2"),url(/identite/griffon-v2/servandoni-initiale-v2.woff)format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+53}body[data-servandoni-hero]{--fs-ink:#070b18;--fs-ivory:#f3ead4;--fs-gold:#e9c88c;overflow-x:clip}body[data-servandoni-hero] ::selection{color:#070b18;background:#e9c88c}body[data-servandoni-hero] .fs-head{z-index:20;background:linear-gradient(#070b18e8,#070b1800);position:absolute;inset:0 0 auto}body[data-servandoni-hero] .fs-head .fs-logo{letter-spacing:.16em!important;font-size:15px!important}body[data-servandoni-hero] .fs-head .fs-nav{text-shadow:0 2px 12px #020610}body[data-servandoni-hero] .fs-head .fs-menu nav{background:#070b18f7;border-bottom:1px solid #e9c88c33}body[data-servandoni-hero] .fs-tour-intro{max-width:1440px;margin-inline:auto;scroll-margin-top:40px;padding-top:clamp(72px,8vw,128px)!important}body[data-servandoni-hero] .fs-tour-intro>div>p:first-child,body[data-servandoni-hero] .fs-tour-intro>div>p:nth-child(2){display:none}body[data-servandoni-hero] .fs-tour-intro h2{font-size:clamp(54px,6.5vw,96px)!important}body[data-servandoni-hero] .fs-tour-intro figure{max-width:500px;margin-inline:auto!important}.fs-hero{height:180svh;min-height:1100px;color:var(--fs-ivory);isolation:isolate;position:relative}.fs-hero__stage{--hero-scene-y:52%;background:radial-gradient(at 50% 54%,#172e3b 0,#0b1824 48%,#070b18 80%);height:100svh;min-height:660px;position:sticky;top:0;overflow:clip}.fs-hero__art{aspect-ratio:2172/724;width:100%;left:50%;top:var(--hero-scene-y);position:absolute;transform:translate(-50%,-50%);mask-image:linear-gradient(#0000,#000 8% 90%,#0000)}.fs-hero__art:after{content:"";z-index:1;pointer-events:none;background:radial-gradient(at 50% 45%,#180b04a1 0%,#0e0703ae 70%,#050404c1 100%);position:absolute;inset:0}.fs-hero__image,.fs-hero__illuminated,.fs-hero__canvas,.fs-hero__lights{width:100%;height:100%;display:block;position:absolute;inset:0}.fs-hero__image{object-fit:contain}.fs-hero__illuminated{opacity:var(--hero-light-progress,0);pointer-events:none}.fs-hero__canvas{opacity:0;pointer-events:none}.fs-hero[data-renderer=webgl] .fs-hero__canvas{opacity:1}.fs-hero__lights{pointer-events:none;mix-blend-mode:screen;opacity:var(--hero-light-progress,0)}.fs-hero__light{aspect-ratio:1;opacity:.5;width:2.25%;animation:fs-lamp 5.2s ease-in-out var(--delay) infinite paused;background:radial-gradient(circle,#fff9e8 0%,#ffebc5f2 10%,#ffd38ca6 25%,#ffb85a40 44%,#0000 72%);display:block;position:absolute;transform:translate(-50%,-50%)scale(.9)}.fs-hero__light:after{content:"";background:#fff7da;border-radius:50%;width:10%;height:10%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px 2px #ffd17a99}.fs-hero[data-ambient=running] .fs-hero__light{animation-play-state:running}@keyframes fs-lamp{0%,to{opacity:.18;transform:translate(-50%,-50%)scale(.78)}38%{opacity:1;transform:translate(-50%,-50%)scale(1.19)}66%{opacity:.35;transform:translate(-50%,-50%)scale(.9)}82%{opacity:.85;transform:translate(-50%,-50%)scale(1.06)}}.fs-hero__copy{inset-inline:0;top:var(--hero-scene-y);pointer-events:none;opacity:1;padding:0 3vw;position:absolute;transform:translateY(-50%)}.fs-hero__title{text-align:center;white-space:nowrap;letter-spacing:-.035em;color:#efe6cf;text-shadow:0 2px 4px #000,0 4px 16px #000c,0 8px 40px #000a;width:100%;margin:0;font-family:Cormorant Garamond,Georgia,serif;font-size:12.5vw;font-weight:400;line-height:.96;position:relative}.fs-hero__name{font-family:Servandoni Initiale,Cormorant Garamond,Georgia,serif}.fs-hero__description{text-wrap:balance;text-align:center;color:#f3ead4;text-shadow:0 1px 3px #000,0 3px 12px #000,0 5px 28px #000c;width:min(560px,90vw);margin:20px 0 0;font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2.25vw,34px);font-style:italic;line-height:1.24;position:absolute;top:100%;left:50%;transform:translate(-50%)}.fs-hero__bottom{justify-content:center;align-items:flex-end;display:flex;position:absolute;inset:auto clamp(20px,5vw,72px) 5vh}.fs-hero__enter{color:#f3ead4;letter-spacing:.14em;text-transform:uppercase;flex-direction:column;align-items:center;gap:14px;min-height:44px;padding:12px 24px;font-size:15px;text-decoration:none;display:flex}.fs-hero__enter svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:20px;height:29px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.fs-hero__enter:hover svg{transform:translateY(4px)}.fs-hero__enter:hover{color:#e9c88c}.fs-hero__motion{min-height:44px;font:inherit;color:#f3ead4;cursor:pointer;background:#070b18a8;border:1px solid #e9c88c66;border-radius:0;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:15px;transition:background-color .2s,border-color .2s;display:inline-flex;position:absolute;bottom:8px;right:0}.fs-hero__motion[hidden]{display:none}.fs-hero__motion:hover{background:#17212b;border-color:#e9c88c}.fs-hero__motion svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:18px;height:18px}.fs-hero__motion .fs-hero__play-icon{display:none}.fs-hero__motion[aria-pressed=true] .fs-hero__play-icon{display:block}.fs-hero__motion[aria-pressed=true] .fs-hero__pause-icon{display:none}.fs-hero :focus-visible{outline-offset:6px;outline:2px solid #f3ead4}@media (width>=1900px){.fs-hero__title{font-size:min(12.5vw,280px)}}@media (width<=900px){.fs-hero__stage{--hero-scene-y:54%;min-height:660px}.fs-hero__art{width:145%}.fs-hero__description{max-width:450px;margin-top:22px}.fs-hero__bottom{bottom:4vh}}@media (width<=600px){body[data-servandoni-hero] .fs-head{padding:16px 20px!important}body[data-servandoni-hero] .fs-head .fs-logo{max-width:200px;letter-spacing:.12em!important;font-size:12px!important}.fs-hero{height:170svh;min-height:1000px}.fs-hero__stage{--hero-scene-y:51%;min-height:640px}.fs-hero__art{width:250%}.fs-hero__title{letter-spacing:-.025em;font-size:17.8vw;line-height:.91}.fs-hero__title>span{display:block}.fs-hero__title>span:first-child{margin-bottom:8px;font-size:.76em;font-style:italic}.fs-hero__description{max-width:290px;margin-top:20px;font-size:23px}.fs-hero__bottom{justify-content:flex-start;align-items:center;bottom:28px}.fs-hero__enter{letter-spacing:.1em;align-items:flex-start;padding:8px 0;font-size:12px}.fs-hero__enter svg{height:24px}.fs-hero__motion{padding:10px;font-size:13px}body[data-servandoni-hero] .fs-tour-intro{gap:40px!important;padding-top:60px!important}}@media (height<=560px) and (width>=601px){.fs-hero{min-height:720px}.fs-hero__stage{--hero-scene-y:51%;min-height:470px}.fs-hero__title{font-size:10vw}.fs-hero__description{margin-top:15px;font-size:24px}.fs-hero__bottom{bottom:12px}}@media (prefers-reduced-motion:reduce){.fs-hero{height:auto;min-height:0}.fs-hero__stage{position:relative}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__light{opacity:.3;animation:none!important}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__canvas{display:none}.fs-hero__copy{opacity:1!important;transform:translateY(-50%)!important}.fs-hero__art{transform:translate(-50%,-50%)!important}.fs-hero__enter svg{transition:none}}.fs-hero:not([data-initialized]){height:auto;min-height:0}.fs-hero:not([data-initialized]) .fs-hero__stage{position:relative}body[data-servandoni-hero] .fs-head.fs-head--persistent{z-index:40;box-sizing:border-box;color:#efe6cf;background:#070b18f2;border-bottom:1px solid #efe6cf22;justify-content:space-between;align-items:center;position:fixed;inset:0 0 auto;box-shadow:0 6px 24px #02050b28;flex-wrap:nowrap!important;gap:20px!important;padding:12px clamp(16px,3vw,48px)!important;display:flex!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-logo{color:#efe6cf;white-space:nowrap;grid-template-columns:auto auto 42px auto auto;align-items:center;gap:10px;min-width:0;max-width:none;min-height:44px;line-height:1.15;letter-spacing:.075em!important;font-size:14px!important;display:inline-grid!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__griffon{object-fit:contain;width:42px;height:42px;display:block}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__separator{opacity:.6}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-desk{white-space:nowrap;letter-spacing:.075em!important;flex-wrap:nowrap!important;gap:4px 18px!important;font-size:14px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-nav,body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-langue summary{color:#efe6cf}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-nav:hover{color:#e9c88c}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu{flex:none;position:static}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>summary{color:#efe6cf}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>nav{box-sizing:border-box;overscroll-behavior:contain;background:#070b18;border-bottom-color:#efe6cf33;max-height:calc(100svh - 80px);padding-inline:clamp(16px,3vw,48px);overflow:auto}body[data-servandoni-hero] .fs-head.fs-head--persistent :focus-visible{outline-offset:4px;outline-color:#efe6cf}body[data-servandoni-hero] .fs-skip{z-index:60;position:fixed}body[data-servandoni-hero] #contenu,body[data-servandoni-hero] #le-tour{scroll-margin-top:100px}@media (width<=1439px){body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-desk{display:none!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu{display:block}}@media (width<=600px){body[data-servandoni-hero] .fs-head.fs-head--persistent{gap:12px!important;padding:10px 16px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-logo{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"griffon name""griffon place";gap:3px 9px;letter-spacing:.045em!important;font-size:12px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__name{grid-area:name;align-self:end}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__place{grid-area:place;align-self:start}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__griffon{grid-area:griffon;width:32px;height:40px}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__separator{display:none}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>summary{letter-spacing:.075em;padding-inline:10px;font-size:12px}}
+<style>@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-normal.B-1hWBU7.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-normal.B7YtguxJ.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-normal.BsRWmXhO.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-normal.zIXX3Q-H.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/cormorant-garamond-latin-600-normal.Co1r35X9.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-600-normal.2CBVLo0M.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/cormorant-garamond-latin-400-italic.Dc_OZ8oc.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-400-italic.BLh7T8o8.woff)format("woff")}@font-face{font-family:Cormorant Garamond;font-style:italic;font-display:swap;font-weight:500;src:url(/_astro/cormorant-garamond-latin-500-italic.Y14P-dkT.woff2)format("woff2"),url(/_astro/cormorant-garamond-latin-500-italic.DhNIfkTX.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-normal.BCNrxLz_.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-normal.maQnHeKB.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:500;src:url(/_astro/eb-garamond-latin-500-normal.DehAIUv0.woff2)format("woff2"),url(/_astro/eb-garamond-latin-500-normal.DZU8xF9o.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:normal;font-display:swap;font-weight:600;src:url(/_astro/eb-garamond-latin-600-normal.DHwxsLHv.woff2)format("woff2"),url(/_astro/eb-garamond-latin-600-normal.xCe6GkOx.woff)format("woff")}@font-face{font-family:EB Garamond;font-style:italic;font-display:swap;font-weight:400;src:url(/_astro/eb-garamond-latin-400-italic.DSEbMgZu.woff2)format("woff2"),url(/_astro/eb-garamond-latin-400-italic.CDFyLPXJ.woff)format("woff")}@font-face{font-family:Servandoni Initiale;src:url(/identite/griffon-v2/servandoni-initiale-v2.woff2)format("woff2"),url(/identite/griffon-v2/servandoni-initiale-v2.woff)format("woff");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+53}body[data-servandoni-hero]{--fs-ink:#070b18;--fs-ivory:#f3ead4;--fs-gold:#e9c88c;overflow-x:clip}body[data-servandoni-hero] ::selection{color:#070b18;background:#e9c88c}body[data-servandoni-hero] .fs-head{z-index:20;background:linear-gradient(#070b18e8,#070b1800);position:absolute;inset:0 0 auto}body[data-servandoni-hero] .fs-head .fs-logo{letter-spacing:.16em!important;font-size:15px!important}body[data-servandoni-hero] .fs-head .fs-nav{text-shadow:0 2px 12px #020610}body[data-servandoni-hero] .fs-head .fs-menu nav{background:#070b18f7;border-bottom:1px solid #e9c88c33}body[data-servandoni-hero] .fs-tour-intro{max-width:1440px;margin-inline:auto;scroll-margin-top:40px;padding-top:clamp(72px,8vw,128px)!important}body[data-servandoni-hero] .fs-tour-intro>div>p:first-child,body[data-servandoni-hero] .fs-tour-intro>div>p:nth-child(2){display:none}body[data-servandoni-hero] .fs-tour-intro h2{font-size:clamp(54px,6.5vw,96px)!important}body[data-servandoni-hero] .fs-tour-intro figure{max-width:500px;margin-inline:auto!important}.fs-hero{height:180svh;min-height:1100px;color:var(--fs-ivory);isolation:isolate;position:relative}.fs-hero__stage{--hero-scene-y:52%;background:radial-gradient(at 50% 54%,#172e3b 0,#0b1824 48%,#070b18 80%);height:100svh;min-height:660px;position:sticky;top:0;overflow:clip}.fs-hero__art{aspect-ratio:2172/724;width:100%;left:50%;top:var(--hero-scene-y);position:absolute;transform:translate(-50%,-50%);mask-image:linear-gradient(#0000,#000 8% 90%,#0000)}.fs-hero__art:after{content:"";z-index:1;pointer-events:none;background:radial-gradient(at 50% 45%,#180b04a1 0%,#0e0703ae 70%,#050404c1 100%);position:absolute;inset:0}.fs-hero__image,.fs-hero__illuminated,.fs-hero__canvas,.fs-hero__lights{width:100%;height:100%;display:block;position:absolute;inset:0}.fs-hero__image{object-fit:contain}.fs-hero__illuminated{opacity:var(--hero-light-progress,0);pointer-events:none}.fs-hero__canvas{opacity:0;pointer-events:none}.fs-hero[data-renderer=webgl] .fs-hero__canvas{opacity:1}.fs-hero__lights{pointer-events:none;mix-blend-mode:screen;opacity:var(--hero-light-progress,0)}.fs-hero__light{aspect-ratio:1;opacity:.5;width:2.25%;animation:fs-lamp 5.2s ease-in-out var(--delay) infinite paused;background:radial-gradient(circle,#fff9e8 0%,#ffebc5f2 10%,#ffd38ca6 25%,#ffb85a40 44%,#0000 72%);display:block;position:absolute;transform:translate(-50%,-50%)scale(.9)}.fs-hero__light:after{content:"";background:#fff7da;border-radius:50%;width:10%;height:10%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px 2px #ffd17a99}.fs-hero[data-ambient=running] .fs-hero__light{animation-play-state:running}@keyframes fs-lamp{0%,to{opacity:.18;transform:translate(-50%,-50%)scale(.78)}38%{opacity:1;transform:translate(-50%,-50%)scale(1.19)}66%{opacity:.35;transform:translate(-50%,-50%)scale(.9)}82%{opacity:.85;transform:translate(-50%,-50%)scale(1.06)}}.fs-hero__copy{inset-inline:0;top:var(--hero-scene-y);pointer-events:none;opacity:1;padding:0 3vw;position:absolute;transform:translateY(-50%)}.fs-hero__title{text-align:center;white-space:nowrap;letter-spacing:-.035em;width:100%;color:var(--fs-gold);text-shadow:0 2px 4px #000,0 4px 16px #000c,0 8px 40px #000a;margin:0;font-family:Cormorant Garamond,Georgia,serif;font-size:12.5vw;font-weight:400;line-height:.96;position:relative}.fs-hero__name{font-family:Servandoni Initiale,Cormorant Garamond,Georgia,serif}.fs-hero__description{text-wrap:balance;text-align:center;color:#f3ead4;text-shadow:0 1px 3px #000,0 3px 12px #000,0 5px 28px #000c;width:min(560px,90vw);margin:20px 0 0;font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2.25vw,34px);font-style:italic;line-height:1.24;position:absolute;top:100%;left:50%;transform:translate(-50%)}.fs-hero__bottom{justify-content:center;align-items:flex-end;display:flex;position:absolute;inset:auto clamp(20px,5vw,72px) 5vh}.fs-hero__enter{color:#f3ead4;letter-spacing:.14em;text-transform:uppercase;flex-direction:column;align-items:center;gap:14px;min-height:44px;padding:12px 24px;font-size:15px;text-decoration:none;display:flex}.fs-hero__enter svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:20px;height:29px;transition:transform .25s cubic-bezier(.16,1,.3,1)}.fs-hero__enter:hover svg{transform:translateY(4px)}.fs-hero__enter:hover{color:#e9c88c}.fs-hero__motion{min-height:44px;font:inherit;color:#f3ead4;cursor:pointer;background:#070b18a8;border:1px solid #e9c88c66;border-radius:0;justify-content:center;align-items:center;gap:8px;padding:10px 14px;font-size:15px;transition:background-color .2s,border-color .2s;display:inline-flex;position:absolute;bottom:8px;right:0}.fs-hero__motion[hidden]{display:none}.fs-hero__motion:hover{background:#17212b;border-color:#e9c88c}.fs-hero__motion svg{fill:none;stroke:currentColor;stroke-width:1.2px;width:18px;height:18px}.fs-hero__motion .fs-hero__play-icon{display:none}.fs-hero__motion[aria-pressed=true] .fs-hero__play-icon{display:block}.fs-hero__motion[aria-pressed=true] .fs-hero__pause-icon{display:none}.fs-hero :focus-visible{outline-offset:6px;outline:2px solid #f3ead4}@media (width>=1900px){.fs-hero__title{font-size:min(12.5vw,280px)}}@media (width<=900px){.fs-hero__stage{--hero-scene-y:54%;min-height:660px}.fs-hero__art{width:145%}.fs-hero__description{max-width:450px;margin-top:22px}.fs-hero__bottom{bottom:4vh}}@media (width<=600px){body[data-servandoni-hero] .fs-head{padding:16px 20px!important}body[data-servandoni-hero] .fs-head .fs-logo{max-width:200px;letter-spacing:.12em!important;font-size:12px!important}.fs-hero{height:170svh;min-height:1000px}.fs-hero__stage{--hero-scene-y:51%;min-height:640px}.fs-hero__art{width:250%}.fs-hero__title{letter-spacing:-.025em;font-size:17.8vw;line-height:.91}.fs-hero__title>span{display:block}.fs-hero__title>span:first-child{margin-bottom:8px;font-size:.76em;font-style:italic}.fs-hero__description{max-width:290px;margin-top:20px;font-size:23px}.fs-hero__bottom{justify-content:flex-start;align-items:center;bottom:28px}.fs-hero__enter{letter-spacing:.1em;align-items:flex-start;padding:8px 0;font-size:12px}.fs-hero__enter svg{height:24px}.fs-hero__motion{padding:10px;font-size:13px}body[data-servandoni-hero] .fs-tour-intro{gap:40px!important;padding-top:60px!important}}@media (height<=560px) and (width>=601px){.fs-hero{min-height:720px}.fs-hero__stage{--hero-scene-y:51%;min-height:470px}.fs-hero__title{font-size:10vw}.fs-hero__description{margin-top:15px;font-size:24px}.fs-hero__bottom{bottom:12px}}@media (prefers-reduced-motion:reduce){.fs-hero{height:auto;min-height:0}.fs-hero__stage{position:relative}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__light{opacity:.3;animation:none!important}.fs-hero:not([data-motion-opt-in=true]) .fs-hero__canvas{display:none}.fs-hero__copy{opacity:1!important;transform:translateY(-50%)!important}.fs-hero__art{transform:translate(-50%,-50%)!important}.fs-hero__enter svg{transition:none}}.fs-hero:not([data-initialized]){height:auto;min-height:0}.fs-hero:not([data-initialized]) .fs-hero__stage{position:relative}body[data-servandoni-hero] .fs-head.fs-head--persistent{z-index:40;box-sizing:border-box;color:#efe6cf;background:#070b18f2;border-bottom:1px solid #efe6cf22;justify-content:space-between;align-items:center;position:fixed;inset:0 0 auto;box-shadow:0 6px 24px #02050b28;flex-wrap:nowrap!important;gap:20px!important;padding:12px clamp(16px,3vw,48px)!important;display:flex!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-logo{color:#efe6cf;white-space:nowrap;grid-template-columns:auto auto 42px auto auto;align-items:center;gap:10px;min-width:0;max-width:none;min-height:44px;line-height:1.15;letter-spacing:.075em!important;font-size:14px!important;display:inline-grid!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__griffon{object-fit:contain;width:42px;height:42px;display:block}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__separator{opacity:.6}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-desk{white-space:nowrap;letter-spacing:.075em!important;flex-wrap:nowrap!important;gap:4px 18px!important;font-size:14px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-nav,body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-langue summary{color:#efe6cf}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-nav:hover{color:#e9c88c}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu{flex:none;position:static}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>summary{color:#efe6cf}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>nav{box-sizing:border-box;overscroll-behavior:contain;background:#070b18;border-bottom-color:#efe6cf33;max-height:calc(100svh - 80px);padding-inline:clamp(16px,3vw,48px);overflow:auto}body[data-servandoni-hero] .fs-head.fs-head--persistent :focus-visible{outline-offset:4px;outline-color:#efe6cf}body[data-servandoni-hero] .fs-skip{z-index:60;position:fixed}body[data-servandoni-hero] #contenu,body[data-servandoni-hero] #le-tour{scroll-margin-top:100px}@media (width<=1439px){body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-desk{display:none!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu{display:block}}@media (width<=600px){body[data-servandoni-hero] .fs-head.fs-head--persistent{gap:12px!important;padding:10px 16px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-logo{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"griffon name""griffon place";gap:3px 9px;letter-spacing:.045em!important;font-size:12px!important}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__name{grid-area:name;align-self:end}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__place{grid-area:place;align-self:start}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__griffon{grid-area:griffon;width:32px;height:40px}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-brand__separator{display:none}body[data-servandoni-hero] .fs-head.fs-head--persistent .fs-menu>summary{letter-spacing:.075em;padding-inline:10px;font-size:12px}}
 </style></head><body data-servandoni-hero="active">
 <div style="width: 100%; background: #070b18; color: #efe6cf; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.6; overflow: clip">
 <a class="fs-skip" href="#contenu">Aller au contenu</a>
@@ -76,9 +96,119 @@ strong{font-weight:600}
 <div style="margin-top: 34px"><a href="/reservation/" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 34px); text-decoration: none; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; background: #f2b33d; color: #150f02">Réservation</a></div>
 <p style="margin: 18px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.35; color: #c9c1ab">Les premières soirées, privées et réservées aux groupes, auront lieu au printemps 2027.</p>
 </div>
-<figure style="flex: 1 1 440px; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: center">
-<img class="fs-vignette" src="/_astro/gloriette-nuit-trois-quarts.uJ_9tPlI_1YxfhU.webp" width="896" height="967" alt="La gloriette de l’Impératrice, la nuit, vue de trois quarts : une fenêtre éclairée entre les feuillages, l’escalier dans la lumière" style="display: block; width: 100%; max-width: 660px; height: auto">
+<div class="fs-clock" data-clock>
+<ol class="fs-clock__items" role="list" aria-label="Les douze tableaux">
+<li class="fs-clock__item" style="--x:70.250%;--y:14.926%;--crop:67% 50%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau I, Le temple de la Sagesse" aria-controls="horloge-image-01">
+<span class="fs-clock__crop"><img src="/_astro/chromo-01.ChFXJKZf_1YiKIq.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-01">
+<img src="/_astro/chromo-01.ChFXJKZf_1YiKIq.webp" width="1536" height="1024" alt="Chromo : un temple rond à colonnes abritant une statue, sur une pelouse, devant un rideau d’arbres sombres." loading="lazy" decoding="async">
+<figcaption>Le temple de la Sagesse</figcaption>
 </figure>
+</li>
+<li class="fs-clock__item" style="--x:85.074%;--y:29.750%;--crop:50% 50%;--zoom:1.1">
+<button class="fs-clock__button" type="button" aria-label="Tableau II, L’étang miroir" aria-controls="horloge-image-02">
+<span class="fs-clock__crop"><img src="/_astro/chromo-02.P_Ild2oR_Z1I0UFh.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-02">
+<img src="/_astro/chromo-02.P_Ild2oR_Z1I0UFh.webp" width="1536" height="1024" alt="Chromo : l’orangerie éclairée au fond d’un étang qui la reflète, encadrée de feuillages." loading="lazy" decoding="async">
+<figcaption>L’étang miroir</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:90.500%;--y:50.000%;--crop:50% 50%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau III, La façade avant de la Folie" aria-controls="horloge-image-03">
+<span class="fs-clock__crop"><img src="/_astro/chromo-03.CDVOMgm0_2ok18v.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-03">
+<img src="/_astro/chromo-03.CDVOMgm0_2ok18v.webp" width="1536" height="1024" alt="Chromo : le château illuminé derrière sa terrasse à statues et palmiers en caisses, au-dessus du plan d’eau à nénuphars." loading="lazy" decoding="async">
+<figcaption>La façade avant de la Folie</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:85.074%;--y:70.250%;--crop:50% 42%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau IV, L’entrée d’honneur" aria-controls="horloge-image-04">
+<span class="fs-clock__crop"><img src="/_astro/chromo-04.DJUfQjQ9_1h8Tvu.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-04">
+<img src="/_astro/chromo-04.DJUfQjQ9_1h8Tvu.webp" width="1024" height="1536" alt="Chromo : le porche à horloge et drapeau belge des dépendances, palmiers en caisses, vasque au premier plan, vu entre des feuillages." loading="lazy" decoding="async">
+<figcaption>L’entrée d’honneur</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:70.250%;--y:85.074%;--crop:50% 50%;--zoom:1.2">
+<button class="fs-clock__button" type="button" aria-label="Tableau V, La façade arrière de la Folie" aria-controls="horloge-image-05">
+<span class="fs-clock__crop"><img src="/_astro/chromo-05.CNoBZ1NX_Z1XC6fx.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-05">
+<img src="/_astro/chromo-05.CNoBZ1NX_Z1XC6fx.webp" width="1536" height="1024" alt="Chromo : depuis un pont à rampes de fer, le château éclairé au loin au-delà du plan d’eau, entre deux masses d’arbres." loading="lazy" decoding="async">
+<figcaption>La façade arrière de la Folie</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:50.000%;--y:90.500%;--crop:50% 28%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau VI, Le pavillon d’Amour" aria-controls="horloge-image-06">
+<span class="fs-clock__crop"><img src="/_astro/chromo-06.D13f9IXG_Z16a5ch.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-06">
+<img src="/_astro/chromo-06.D13f9IXG_Z16a5ch.webp" width="1024" height="1536" alt="Chromo : une tour octogonale à frise sculptée et fenêtres allumées, à demi cachée dans un feuillage dense." loading="lazy" decoding="async">
+<figcaption>Le pavillon d’Amour</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:29.750%;--y:85.074%;--crop:50% 50%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau VII, La roseraie" aria-controls="horloge-image-07">
+<span class="fs-clock__crop"><img src="/_astro/chromo-07.DuTjFHyO_2qer8J.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-07">
+<img src="/_astro/chromo-07.DuTjFHyO_2qer8J.webp" width="1536" height="1024" alt="Chromo : une allée de gravier entre des parterres de roses bordés de buis, des arceaux de roses, la gloriette au fond." loading="lazy" decoding="async">
+<figcaption>La roseraie</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:14.926%;--y:70.250%;--crop:50% 75%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau VIII, Les Quatre Saisons" aria-controls="horloge-image-08">
+<span class="fs-clock__crop"><img src="/_astro/chromo-08.Y5t5CfF8_1FgBpU.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-08">
+<img src="/_astro/chromo-08.Y5t5CfF8_1FgBpU.webp" width="1024" height="1536" alt="Chromo : une statue féminine drapée sur son piédestal, se détachant sur une niche de feuillage sombre." loading="lazy" decoding="async">
+<figcaption>Les Quatre Saisons</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:9.500%;--y:50.000%;--crop:50% 95%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau IX, La gloriette de l’Impératrice" aria-controls="horloge-image-09">
+<span class="fs-clock__crop"><img src="/_astro/chromo-09.DZENTDu9_ZkMnHu.webp" width="1051" height="1497" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-09">
+<img src="/_astro/chromo-09.DZENTDu9_ZkMnHu.webp" width="1051" height="1497" alt="Chromo : la gloriette éclairée, son escalier à rampes de fer, un banc en forme de cygne, sous un ciel à nuages." loading="lazy" decoding="async">
+<figcaption>La gloriette de l’Impératrice</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:14.926%;--y:29.750%;--crop:50% 50%;--zoom:1.04">
+<button class="fs-clock__button" type="button" aria-label="Tableau X, Le couple de platanes" aria-controls="horloge-image-10">
+<span class="fs-clock__crop"><img src="/_astro/chromo-10.C5l238hp_ZuCC6c.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-10">
+<img src="/_astro/chromo-10.C5l238hp_ZuCC6c.webp" width="1536" height="1024" alt="Chromo : deux platanes géants encadrent une allée qui mène vers le château et les dépendances éclairés." loading="lazy" decoding="async">
+<figcaption>Le couple de platanes</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:29.750%;--y:14.926%;--crop:50% 50%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau XI, L’orangerie Louis XVI" aria-controls="horloge-image-11">
+<span class="fs-clock__crop"><img src="/_astro/chromo-11.BJMzJkub_5EAe0.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-11">
+<img src="/_astro/chromo-11.BJMzJkub_5EAe0.webp" width="1536" height="1024" alt="Chromo : l’orangerie aux hautes fenêtres cintrées éclairées, un groupe sculpté au centre, des parterres." loading="lazy" decoding="async">
+<figcaption>L’orangerie Louis XVI</figcaption>
+</figure>
+</li>
+<li class="fs-clock__item" style="--x:50.000%;--y:9.500%;--crop:50% 50%;--zoom:1.06">
+<button class="fs-clock__button" type="button" aria-label="Tableau XII, La serre ornementale" aria-controls="horloge-image-12">
+<span class="fs-clock__crop"><img src="/_astro/chromo-12.BeMLFW9X_2uVTgR.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+</button>
+<figure class="fs-clock__preview" id="horloge-image-12">
+<img src="/_astro/chromo-12.BeMLFW9X_2uVTgR.webp" width="1536" height="1024" alt="Chromo : une grande serre vitrée éclairée au bout d’une allée, entre fleurs et légumes du potager." loading="lazy" decoding="async">
+<figcaption>La serre ornementale</figcaption>
+</figure>
+</li>
+</ol>
+<span class="fs-clock__status" data-clock-status aria-live="polite" aria-atomic="true"></span>
+</div>
 </section>
 
 <section style="padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px); border-top: 1px solid rgba(239,230,207,0.12)">
@@ -89,12 +219,15 @@ strong{font-weight:600}
 </section>
 
 <section style="padding: 0 clamp(20px, 5vw, 72px) clamp(56px, 7vw, 110px)">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 40px 64px">
-<figure style="flex: 0 1 360px; min-width: 0; margin: 0">
+<div class="fs-home-photos">
+<figure>
 <img src="/_astro/pavillon-neige.CqQRrAvi_Z193Con.webp" width="1400" height="2122" alt="Le pavillon d’Amour derrière les arbres, sous la neige, au bout d’une allée" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
 </figure>
-<figure style="flex: 1 1 520px; min-width: 0; max-width: 780px; margin: 0">
+<figure>
 <img src="/_astro/reflet-chateau.PBaEDwFA_Z20Fd6a.webp" width="2000" height="1078" alt="La Folie se reflète dans l’eau, à l’envers, entre les feuillages" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto">
+</figure>
+<figure>
+<img src="/_astro/gloriette-nuit-trois-quarts.uJ_9tPlI_1YxfhU.webp" width="896" height="967" alt="La gloriette de l’Impératrice, la nuit, vue de trois quarts : une fenêtre éclairée entre les feuillages, l’escalier dans la lumière" loading="lazy" decoding="async">
 </figure>
 </div>
 <p style="margin: clamp(40px, 5vw, 72px) 0 0; text-align: center; font-size: 14px; color: #9a9482">Photographies&nbsp;: Mireille Roobaert, Ambroise de Selliers</p>
@@ -125,4 +258,82 @@ strong{font-weight:600}
 </footer>
 
 </div>
-</body></html>
+<script>// Les douze médaillons de l’accueil : le même aperçu au survol, au clavier et au toucher.
+// Les images et leurs légendes viennent du HTML, déjà traduit et optimisé par le site.
+(function () {
+  document.querySelectorAll('[data-clock]').forEach(function (clock) {
+    if (clock.hasAttribute('data-clock-ready')) return;
+
+    var entries = Array.from(clock.querySelectorAll('.fs-clock__button')).map(function (button) {
+      var item = button.closest('.fs-clock__item');
+      var preview = item && item.querySelector('.fs-clock__preview');
+      if (!preview || preview.id !== button.getAttribute('aria-controls')) return null;
+      return { button: button, item: item, preview: preview };
+    }).filter(Boolean);
+    if (!entries.length) return;
+
+    var status = clock.querySelector('[data-clock-status]');
+    var active = null;
+
+    function select(entry) {
+      entries.forEach(function (candidate) {
+        var visible = candidate === entry;
+        candidate.item.toggleAttribute('data-active', visible);
+        candidate.button.setAttribute('aria-expanded', String(visible));
+        candidate.preview.setAttribute('aria-hidden', String(!visible));
+      });
+      if (status && active !== entry) {
+        var caption = entry && entry.preview.querySelector('figcaption');
+        status.textContent = caption ? caption.textContent.trim() : '';
+      }
+      active = entry;
+    }
+
+    function isHoverPointer(event) {
+      return event.pointerType === 'mouse' || event.pointerType === 'pen';
+    }
+
+    // Marquer l’initialisation désactive le repli CSS : Échap peut ainsi fermer un aperçu
+    // même lorsque son bouton garde le focus ou reste sous le pointeur.
+    clock.setAttribute('data-clock-ready', '');
+    select(null);
+
+    entries.forEach(function (entry, index) {
+      entry.button.addEventListener('pointerenter', function (event) {
+        if (isHoverPointer(event)) select(entry);
+      });
+      entry.button.addEventListener('focus', function () { select(entry); });
+      entry.button.addEventListener('click', function () { select(entry); });
+      entry.button.addEventListener('keydown', function (event) {
+        var next;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % entries.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + entries.length) % entries.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = entries.length - 1;
+        else return;
+        event.preventDefault();
+        entries[next].button.focus({ preventScroll: true });
+        select(entries[next]);
+      });
+    });
+
+    // La sortie du bouton ne ferme rien : on peut traverser l’espace jusqu’à l’image entière.
+    // Sur écran tactile, la sélection reste affichée après le relâchement du doigt.
+    clock.addEventListener('pointerleave', function (event) {
+      if (isHoverPointer(event) && !clock.contains(document.activeElement)) select(null);
+    });
+    clock.addEventListener('focusout', function (event) {
+      if (!clock.contains(event.relatedTarget)) select(null);
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!clock.contains(event.target)) select(null);
+    }, true);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && active) {
+        event.preventDefault();
+        select(null);
+      }
+    });
+  });
+})();
+</script></body></html>
