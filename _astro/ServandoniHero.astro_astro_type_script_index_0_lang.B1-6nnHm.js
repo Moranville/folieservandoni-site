@@ -1,0 +1,33 @@
+function e(){let e=document.querySelector(`[data-hero]`);if(!e||e.dataset.initialized)return;e.dataset.initialized=`true`;let n=e.querySelector(`.fs-hero__stage`),r=e.querySelector(`.fs-hero__art`),i=e.querySelector(`.fs-hero__image--lit`),a=e.querySelector(`canvas`),o=e.querySelector(`[data-hero-toggle]`),s=e.querySelector(`[data-hero-toggle-label]`),c=matchMedia(`(prefers-reduced-motion: reduce)`),l=new AbortController,u=!1,d=!1,f=!1,p=!1,m=0,h=0,g=0,_=0,v=null,y=!1,b=0,x=0,S=!1,C=e=>Math.max(0,Math.min(1,e)),w=e=>{let t=C(e);return t*t*(3-2*t)},T=()=>!c.matches||f,E=()=>u&&!d&&T()&&x>0&&!document.hidden&&!p;function D(){if(h=0,!c.matches&&(!d||S)){let t=Math.max(1,e.offsetHeight-n.offsetHeight);b=C(-e.getBoundingClientRect().top/t)}S=!1;let t=x>0;x=c.matches?Number(f):w((b-.06)/.78),e.style.setProperty(`--hero-light-progress`,String(x)),t!==x>0&&j()}function O(){h||=requestAnimationFrame(D)}function k(){v?.resize(r.clientWidth),x>0&&v?.draw(_,c.matches),O()}function A(e){m=0,E()&&((!g||e-g>=1e3/24)&&(_+=g?Math.min((e-g)/1e3,.1):0,g=e,v?.draw(_,c.matches)),v&&(m=requestAnimationFrame(A)))}async function j(){let n=d||!T(),l=E();e.dataset.ambient=l?`running`:`still`,e.dataset.motionOptIn=String(f),o.hidden=!1,o.setAttribute(`aria-pressed`,String(n));let u=o.dataset;if(o.setAttribute(`aria-label`,n?u.motActiver??`Activer l’animation`:u.motEnPause??`Mettre l’animation en pause`),s.textContent=n?u.motAnimer??`Animer`:u.motPause??`Pause`,!l)cancelAnimationFrame(m),m=0,g=0;else{if(!y){y=!0;try{let n=new Image;if(n.src=`/images/hero-water-mask-v2.png`,await Promise.all([i.decode(),n.decode()]),p)return;if(!E()){y=!1;return}v=t(a,i,n),v&&(v.resize(r.clientWidth),v.draw(_,c.matches),e.dataset.renderer=`webgl`)}catch{e.dataset.renderer=`image`}}E()&&v&&!m&&(m=requestAnimationFrame(A))}}o.addEventListener(`click`,()=>{c.matches&&!f?(f=!0,d=!1):d=!d,j(),O()},{signal:l.signal}),document.addEventListener(`visibilitychange`,j,{signal:l.signal}),window.addEventListener(`scroll`,O,{passive:!0,signal:l.signal}),c.addEventListener(`change`,()=>{f=!1,S=!0,D(),j(),k()},{signal:l.signal});let M=new IntersectionObserver(([e])=>{u=e.isIntersecting,j()},{threshold:0});M.observe(n);let N=new ResizeObserver(k);N.observe(r),N.observe(n),a.addEventListener(`webglcontextlost`,()=>{v=null,e.dataset.renderer=`image`,cancelAnimationFrame(m),m=0},{signal:l.signal}),window.addEventListener(`pagehide`,e=>{cancelAnimationFrame(m),cancelAnimationFrame(h),m=h=0,e.persisted||(p=!0,M.disconnect(),N.disconnect(),v?.destroy(),l.abort())},{signal:l.signal}),window.addEventListener(`pageshow`,()=>{j(),O()},{signal:l.signal}),D()}function t(e,t,n){let r=e.getContext(`webgl`,{alpha:!1,antialias:!1,depth:!1,stencil:!1,powerPreference:`low-power`});if(!r)return null;let i=[];function a(e,t){let n=r.createShader(e);return r.shaderSource(n,t),r.compileShader(n),r.getShaderParameter(n,r.COMPILE_STATUS)?(i.push(n),n):(r.deleteShader(n),null)}let o=a(r.VERTEX_SHADER,`
+    attribute vec2 position;
+    varying vec2 uv;
+    void main() { uv = position * .5 + .5; gl_Position = vec4(position, 0., 1.); }
+  `),s=a(r.FRAGMENT_SHADER,`
+    precision mediump float;
+    varying vec2 uv;
+    uniform sampler2D painting;
+    uniform sampler2D waterRegions;
+    uniform float time;
+    uniform float landscapeMotion;
+    vec3 paint(vec2 p) { return texture2D(painting, vec2(clamp(p.x, 0., 1.), 1. - clamp(p.y, 0., 1.))).rgb; }
+    float waterAt(vec2 p) { return texture2D(waterRegions, vec2(p.x, 1. - p.y)).r; }
+    void main() {
+      vec2 p = vec2(uv.x, 1. - uv.y);
+      vec3 original = paint(p);
+      float water = waterAt(p);
+      float foliage = smoothstep(.012,.085,original.g-original.r) * (1.-smoothstep(.35,.47,p.y));
+      float sky = (1.-smoothstep(.17,.24,p.y))*smoothstep(.24,.48,original.b)*smoothstep(.42,.85,original.r+original.g+original.b);
+      sky *= 1.-foliage;
+      vec2 drift = vec2(0.);
+      drift.x += water * (.0011*sin(p.y*540.-time*1.1) + .00055*sin(p.y*290.+time*.8));
+      drift.y += water * .0003*sin(p.x*145.+time*.65);
+      // Ne pas prélever la couleur d'un vase ou d'une berge même au bord du masque.
+      drift *= min(waterAt(p + drift), waterAt(p - drift));
+      drift.x += landscapeMotion * foliage * .00030*sin(time*.45+p.y*17.)*sin(p.x*21.+time*.14);
+      drift.y += landscapeMotion * foliage * .00012*sin(time*.37+p.x*24.);
+      drift.x += landscapeMotion * sky * .0009*sin(time*.075);
+      vec3 color = paint(p+drift);
+      color += water*.022*sin(p.y*460.+time*.8)*vec3(.8,.9,1.);
+      gl_FragColor = vec4(color,1.);
+    }
+  `);if(!o||!s)return i.forEach(e=>r.deleteShader(e)),null;let c=r.createProgram();if(r.attachShader(c,o),r.attachShader(c,s),r.linkProgram(c),!r.getProgramParameter(c,r.LINK_STATUS))return i.forEach(e=>r.deleteShader(e)),r.deleteProgram(c),null;r.useProgram(c);let l=r.createBuffer();r.bindBuffer(r.ARRAY_BUFFER,l),r.bufferData(r.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),r.STATIC_DRAW);let u=r.getAttribLocation(c,`position`);r.enableVertexAttribArray(u),r.vertexAttribPointer(u,2,r.FLOAT,!1,0,0);let d=r.createTexture();r.bindTexture(r.TEXTURE_2D,d),r.pixelStorei(r.UNPACK_FLIP_Y_WEBGL,!0),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.LINEAR),r.texImage2D(r.TEXTURE_2D,0,r.RGB,r.RGB,r.UNSIGNED_BYTE,t),r.uniform1i(r.getUniformLocation(c,`painting`),0);let f=r.createTexture();r.activeTexture(r.TEXTURE1),r.bindTexture(r.TEXTURE_2D,f),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.LINEAR),r.texImage2D(r.TEXTURE_2D,0,r.RGB,r.RGB,r.UNSIGNED_BYTE,n),r.uniform1i(r.getUniformLocation(c,`waterRegions`),1);let p=r.getUniformLocation(c,`time`),m=r.getUniformLocation(c,`landscapeMotion`);return{resize(t){let n=Math.min(window.devicePixelRatio||1,1.5);e.width=Math.min(2172,Math.round(t*n)),e.height=Math.round(e.width/3),r.viewport(0,0,e.width,e.height)},draw(e,t){r.uniform1f(p,e),r.uniform1f(m,+!t),r.drawArrays(r.TRIANGLES,0,6)},destroy(){r.deleteTexture(d),r.deleteTexture(f),r.deleteBuffer(l),i.forEach(e=>r.deleteShader(e)),r.deleteProgram(c)}}}e();
